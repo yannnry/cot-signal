@@ -25,4 +25,9 @@ module.exports = {
   tradingster: {
     url: (code) => `https://www.tradingster.com/cot/legacy-futures/${code}`,
   },
+  /* Official release dates (holiday delays). Read at most once per scheduleMaxAgeHrs. */
+  cftcSchedule: {
+    url: 'https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm',
+  },
+  scheduleMaxAgeHrs: 20,
 };

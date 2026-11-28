@@ -19,6 +19,8 @@ const FRESH_CFG = {
   lateAfterHours: 6,           // amber banner this long after the expected release
   staleAfterDays: 4,           // red banner this long after the expected release
   checkMaxAgeHrs: 26,          // red banner if the updater has not checked for this long
+  holidayGraceHrs: 72,         // no official date known: allow a possible holiday delay (Fri → Mon)
+  maxScheduleGapDays: 8,       // a scheduled date further than this past the normal one is not trusted
 };
 
 const _DAY_MS = 86_400_000;
@@ -102,6 +104,28 @@ function scheduledReleaseMs(reportDate) {
     FRESH_CFG.releaseHour, FRESH_CFG.releaseMinute, FRESH_CFG.releaseTz);
 }
 
+/* When the report after `reportDate` is due.
+   schedule: contents of data/schedule.json (may be null). Uses the CFTC's official date when
+   the schedule covers it; otherwise the normal Friday rule, marked 'normal' so the caller
+   allows for a possible holiday delay.
+   Returns { ms, basis: 'schedule' | 'normal', delayed } — delayed: official date is not the usual Friday. */
+function nextReleaseInfo(reportDate, schedule) {
+  const normalDate = addDaysPlain(reportDate, 7 + FRESH_CFG.releaseDayLag);
+  const earliest = addDaysPlain(reportDate, 8);       // the next as-of Tuesday has to be over first
+  const rel = schedule && schedule.schema === 1 && Array.isArray(schedule.releases) ? schedule.releases : null;
+  if (rel && isPlainDate(schedule.coversThrough) && schedule.coversThrough >= earliest) {
+    const hit = rel.find((r) => r && isPlainDate(r.date) && r.date >= earliest);
+    if (hit && daysBetweenPlain(normalDate, hit.date) <= FRESH_CFG.maxScheduleGapDays) {
+      return {
+        ms: zonedTimeToUtcMs(hit.date, FRESH_CFG.releaseHour, FRESH_CFG.releaseMinute, FRESH_CFG.releaseTz),
+        basis: 'schedule',
+        delayed: hit.date !== normalDate,
+      };
+    }
+  }
+  return { ms: scheduledReleaseMs(addDaysPlain(reportDate, 7)), basis: 'normal', delayed: false };
+}
+
 /* Weekend rule: the first Saturday on or after the release date in Manila.
    Fri 3:30 pm ET → Sat early morning Manila → that same weekend.
    A Monday ET release (Tue in Manila) → the following weekend. */
@@ -127,8 +151,9 @@ function formatWeekend({ sat, sun }) {
 /* ── The whole view model for the freshness block ──
    status: contents of data/status.json (may be null)
    reportDate: as-of date of the data actually on screen (from cot.json)
-   nowMs: current time (passed in, so this stays testable) */
-function buildFreshnessView(status, reportDate, nowMs) {
+   nowMs: current time (passed in, so this stays testable)
+   schedule: data/schedule.json (optional; without it the normal Friday rule is used) */
+function buildFreshnessView(status, reportDate, nowMs, schedule) {
   const st = status || {};
   const tz = FRESH_CFG.displayTz;
   const etz = FRESH_CFG.releaseTz;
@@ -139,8 +164,11 @@ function buildFreshnessView(status, reportDate, nowMs) {
 
   const checkMs = typeof st.lastCheckUtc === 'string' && !isNaN(Date.parse(st.lastCheckUtc)) ? Date.parse(st.lastCheckUtc) : null;
 
-  const nextDueMs = scheduledReleaseMs(addDaysPlain(reportDate, 7));
+  const next = nextReleaseInfo(reportDate, schedule);
+  const nextDueMs = next.ms;
   const hoursPastDue = (nowMs - nextDueMs) / 3_600_000;
+  /* Without an official date, a holiday may have moved the release: wait longer before "late" */
+  const lateAfter = FRESH_CFG.lateAfterHours + (next.basis === 'normal' ? FRESH_CFG.holidayGraceHrs : 0);
 
   const banners = [];
   let level = 'ok';
@@ -150,11 +178,20 @@ function buildFreshnessView(status, reportDate, nowMs) {
     banners.push({ level: 'stale', text:
       `This data is older than expected. Last good report: ${formatPlainDate(reportDate)}. ` +
       `The next report was due ${formatInstant(nextDueMs, tz)} (Manila).` });
-  } else if (hoursPastDue > FRESH_CFG.lateAfterHours) {
+  } else if (hoursPastDue > lateAfter) {
     level = 'late';
-    banners.push({ level: 'late', text:
-      `The next report is late. It was due ${formatInstant(nextDueMs, tz)} (Manila). ` +
-      `CFTC releases can move for US holidays. You are seeing the last good report: ${formatPlainDate(reportDate)}.` });
+    banners.push({ level: 'late', text: next.basis === 'schedule'
+      ? `The next report is late. The CFTC scheduled it for ${formatInstant(nextDueMs, tz)} (Manila). ` +
+        `You are seeing the last good report: ${formatPlainDate(reportDate)}.`
+      : `The next report is late. It was normally due ${formatInstant(nextDueMs, tz)} (Manila). ` +
+        `You are seeing the last good report: ${formatPlainDate(reportDate)}.` });
+  } else if (next.basis === 'normal' && hoursPastDue > FRESH_CFG.lateAfterHours) {
+    banners.push({ level: 'info', text:
+      `The next report would normally be out by now (${formatInstant(nextDueMs, tz)}, Manila). ` +
+      `US federal holidays can delay it by a day or two. You are seeing the last report: ${formatPlainDate(reportDate)}.` });
+  } else if (next.basis === 'schedule' && next.delayed && hoursPastDue <= 0) {
+    banners.push({ level: 'info', text:
+      `Next report: ${formatInstant(nextDueMs, tz)} (Manila). The CFTC moved it because of a US federal holiday.` });
   }
 
   /* status.json announces a newer report than the one on screen (its file failed to load) */

@@ -10,6 +10,7 @@ Runs by itself on GitHub (see `.github/workflows/update-cot.yml`). Node 20 or ne
 | `node fetcher/run.js --force` | Rebuilds the files even if the date is not newer |
 
 Files: `config.js` (codes, history length), `sources/cftc.js` (main source), `sources/tradingster.js` (cross-check only),
+`sources/cftc-schedule.js` (official release dates → `data/schedule.json`, so holiday delays are not shown as "late"),
 `validate.js` (checks every row), `build.js` (weekly series, engine input, 26/52-week ranges), `run.js` (the steps).
 
 Publishing rules: all 8 currencies must share the same new date; every row must be whole numbers and pass

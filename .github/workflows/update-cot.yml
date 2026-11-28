@@ -53,16 +53,30 @@ jobs:
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           node fetcher/run.js $ARGS
 
-      - name: Save new data to the repository (only when cot.json changed)
+      - name: Save new data to the repository (only when cot.json or schedule.json changed)
         run: |
-          if ! git diff --quiet -- data/cot.json; then
+          COT_CHANGED=$(git status --porcelain -- data/cot.json)
+          # Only a change in the release DATES counts (not the fetch time), so no daily commits
+          SCHED_CHANGED=$(node -e "
+            const fs = require('fs'), cp = require('child_process');
+            const rel = (t) => { try { return JSON.stringify(JSON.parse(t).releases); } catch { return null; } };
+            let old = null; try { old = rel(cp.execSync('git show HEAD:data/schedule.json', { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch {}
+            let cur = null; try { cur = rel(fs.readFileSync('data/schedule.json', 'utf8')); } catch {}
+            process.stdout.write(cur && cur !== old ? 'yes' : '');
+          ")
+          if [ -n "$COT_CHANGED" ] || [ -n "$SCHED_CHANGED" ]; then
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/cot.json data/status.json
-            git commit -m "COT data: report $(node -p "require('./data/cot.json').reportDate")"
+            if [ -f data/schedule.json ]; then git add data/schedule.json; fi
+            if [ -n "$COT_CHANGED" ]; then
+              git commit -m "COT data: report $(node -p "require('./data/cot.json').reportDate")"
+            else
+              git commit -m "CFTC release schedule refreshed"
+            fi
             git push
           else
-            echo "No new report; nothing to commit."
+            echo "No new report or schedule change; nothing to commit."
           fi
 
       - name: Collect site files

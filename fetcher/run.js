@@ -4,10 +4,13 @@
    node fetcher/run.js --crosscheck     also compare the latest week with Tradingster
    node fetcher/run.js --force          rebuild from the source even if the date is not newer
    Test-only options: --source=fixture --fixture=<file> --out=<folder> --now=<ISO time>
+                     --schedule-fixture=<html file>  (with --source=fixture the live schedule is not read)
 
    Writes (in --out, default ./data):
-     status.json — every run (last check time, result, warnings, errors)
-     cot.json    — only when a newer report passes every check
+     status.json   — every run (last check time, result, warnings, errors)
+     cot.json      — only when a newer report passes every check
+     schedule.json — CFTC release dates, refreshed at most once per cfg.scheduleMaxAgeHrs;
+                     a failed read keeps the old file and never fails the run
    Exit code 1 when the run failed, so the schedule shows a red ❌ and GitHub e-mails you. */
 'use strict';
 const fs = require('fs');
@@ -71,7 +74,44 @@ function baseStatus() {
 
 function log(msg) { console.log(`[cot] ${msg}`); }
 
+/* ── Release schedule (separate from the COT data; problems here never fail the run) ── */
+async function updateSchedule() {
+  const prev = readJson('schedule.json');
+  const fixture = args['schedule-fixture'];
+  if (!fixture && args.source === 'fixture') return;
+  const ageHrs = prev && Date.parse(prev.fetchedUtc) ? (NOW.getTime() - Date.parse(prev.fetchedUtc)) / 3_600_000 : Infinity;
+  if (!fixture && !args.force && ageHrs < cfg.scheduleMaxAgeHrs) return;
+  try {
+    const sched = require('./sources/cftc-schedule');
+    const { years, rejected } = fixture
+      ? sched.parsePage(fs.readFileSync(path.resolve(fixture), 'utf8'))
+      : await sched.fetchSchedule();
+    /* Keep earlier years the page no longer lists (last year's dates still matter in January) */
+    const keepFrom = NOW.getUTCFullYear() - 1;
+    const merged = {};
+    for (const r of Array.isArray(prev?.releases) ? prev.releases : []) {
+      const y = Number(String(r.date).slice(0, 4));
+      if (y >= keepFrom && !years[y]) (merged[y] ||= []).push(r);
+    }
+    Object.assign(merged, years);
+    const releases = Object.keys(merged).sort().flatMap((y) => merged[y]);
+    writeJson('schedule.json', {
+      schema: 1,
+      source: 'cftc-release-schedule',
+      fetchedUtc: nowIso,
+      releaseTime: { hour: 15, minute: 30, tz: 'America/New_York' },
+      coversThrough: releases[releases.length - 1].date,
+      releases,
+    }, true);
+    console.log(`[schedule] ${releases.length} release dates through ${releases[releases.length - 1].date}` +
+      (rejected.length ? `; ignored: ${rejected.join('; ')}` : ''));
+  } catch (err) {
+    console.log(`[schedule] could not read the CFTC release schedule (${err.message}); ${prev ? 'kept the previous one' : 'none saved yet'}.`);
+  }
+}
+
 async function main() {
+  await updateSchedule();
   const status = baseStatus();
   let stage = 'detect';
   try {

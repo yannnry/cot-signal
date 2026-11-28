@@ -7,6 +7,7 @@
    Files read (JSON contract, schema 1):
      data/status.json — small; re-read whenever the tab regains focus
      data/cot.json    — full data; re-read only when status shows a newer report date
+     data/schedule.json — optional CFTC release dates (holiday delays); read with status
    Dispatches: 'cotDataImported' with the payload shape import.js used:
      { AUD: { weeks: [3 × {date, nc_long, nc_short, c_long, c_short}],
               range: {hi26, lo26, hi52, lo52} }, ... }
@@ -18,11 +19,13 @@
 
   const STATUS_URL    = 'data/status.json';
   const DATA_URL      = 'data/cot.json';
+  const SCHEDULE_URL  = 'data/schedule.json';
   const CURRENCIES    = ['AUD', 'GBP', 'CAD', 'EUR', 'JPY', 'CHF', 'USD', 'NZD'];
   const RECHECK_MIN_S = 60;   // at most one focus re-check per minute
 
   let _reportDate = null;     // as-of date of the data on screen
   let _status     = null;     // last status.json read
+  let _schedule   = null;     // last schedule.json read (null: use the normal Friday rule)
   let _lastCheck  = 0;
   let _busy       = false;
 
@@ -47,7 +50,7 @@
   function _renderFreshness() {
     const box = document.getElementById('freshness');
     if (!box || !_reportDate) return;
-    const view = buildFreshnessView(_status, _reportDate, Date.now());
+    const view = buildFreshnessView(_status, _reportDate, Date.now(), _schedule);
     box.innerHTML = buildFreshnessBlock(view);
     box.hidden = false;
     _setNavState(view.level);
@@ -93,6 +96,9 @@
   async function _loadStatus() {
     try { _status = await _getJson(STATUS_URL); }
     catch (err) { console.warn('[data-loader] status.json:', err.message); _status = null; }
+    /* Optional too: without it, a holiday delay is allowed for instead of shown as late. */
+    try { _schedule = await _getJson(SCHEDULE_URL); }
+    catch (err) { console.warn('[data-loader] schedule.json:', err.message); _schedule = null; }
   }
 
   async function _initialLoad() {
