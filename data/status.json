@@ -5,19 +5,17 @@
  "latestRawDate": "2026-11-17",
  "releasedUtc": "2026-11-20T20:30:10Z",
  "releasedBasis": "source",
- "lastCheckUtc": "2026-11-28T03:34:45Z",
- "lastChangeUtc": "2026-11-28T03:34:45Z",
+ "lastCheckUtc": "2026-11-28T04:04:29Z",
+ "lastChangeUtc": "2026-11-28T04:04:29Z",
  "result": "ok",
  "note": null,
  "error": null,
- "warnings": [
-  "Cross-check with Tradingster: CAD: 090741: numbers read from the page do not add up; layout may have changed; CHF: 092741: numbers read from the page do not add up; layout may have changed; GBP: 096742: numbers read from the page do not add up; layout may have changed; JPY: 097741: numbers read from the page do not add up; layout may have changed; USD: 098662: numbers read from the page do not add up; layout may have changed; EUR: 099741: numbers read from the page do not add up; layout may have changed; NZD: 112741: numbers read from the page do not add up; layout may have changed; AUD: 232741: numbers read from the page do not add up; layout may have changed"
- ],
+ "warnings": [],
  "crossCheck": {
   "source": "tradingster",
   "reportDate": "2026-11-17",
-  "match": false,
-  "summary": "CAD: 090741: numbers read from the page do not add up; layout may have changed; CHF: 092741: numbers read from the page do not add up; layout may have changed; GBP: 096742: numbers read from the page do not add up; layout may have changed; JPY: 097741: numbers read from the page do not add up; layout may have changed; USD: 098662: numbers read from the page do not add up; layout may have changed; EUR: 099741: numbers read from the page do not add up; layout may have changed; NZD: 112741: numbers read from the page do not add up; layout may have changed; AUD: 232741: numbers read from the page do not add up; layout may have changed",
-  "checkedUtc": "2026-11-28T03:34:45Z"
+  "match": true,
+  "summary": "all 8 currencies match",
+  "checkedUtc": "2026-11-28T04:04:29Z"
  }
 }
