@@ -1,0 +1,61 @@
+/* ============================================================
+   tokens.css — Design Tokens
+   All CSS custom properties for the COT Analyzer.
+   Every other stylesheet depends on this file.
+   ============================================================ */
+
+:root {
+  /* ── Colours ── */
+  --bg:            #0b0f1a;
+  --panel:         #111827;
+  --panel2:        #162032;
+  --text:          #e4ecf7;
+  --muted:         #7b92b8;
+  --border:        rgba(99, 130, 180, 0.18);
+
+  --gold:          #c9a84c;
+  --gold-light:    #f0d080;
+  --accent:        #3a7bd5;
+  --accent-strong: #2c5fa8;
+  --accent2:       #5b9cf6;
+
+  --bull:          #4caf82;
+  --bull-soft:     rgba(76, 175, 130, 0.12);
+  --bear:          #e05c6e;
+  --bear-soft:     rgba(224, 92, 110, 0.12);
+  --neutral:       #7b92b8;
+  --neutral-soft:  rgba(123, 146, 184, 0.10);
+
+  /* ── Typography ── */
+  --font-body:    "Outfit", sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  /* ── Border Radius ── */
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-3xl:  22px;
+  --radius-pill: 999px;
+
+  /* ── Shadows ── */
+  --shadow-soft:       0 4px 24px rgba(58, 123, 213, 0.30);
+  --shadow-soft-hover: 0 8px 32px rgba(58, 123, 213, 0.45);
+  --shadow-panel:      0 10px 34px rgba(0, 0, 0, 0.22);
+  --shadow-navbar:
+    0 8px 40px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.045) inset,
+    0 0 0 0.5px rgba(58, 123, 213, 0.1) inset;
+
+  /* ── Motion ── */
+  --transition-fast: 0.2s ease;
+  --transition-med:  0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* ── Layout ── */
+  --container-max:  1100px;
+  --nav-h:          68px;
+  --surface-border: 1px solid var(--border);
+}

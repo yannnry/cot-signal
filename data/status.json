@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "source": "sample",
+ "reportDate": "2026-04-14",
+ "releasedUtc": null,
+ "releasedBasis": "scheduled",
+ "lastCheckUtc": null,
+ "lastChangeUtc": null,
+ "result": "ok",
+ "error": null,
+ "warnings": [],
+ "crossCheck": null
+}

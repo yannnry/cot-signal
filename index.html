@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COT Signal</title>
+  <meta name="theme-color" content="#0b0f1a" />
+
+  <!-- Tokens must load first so every other file can reference variables -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/analysis.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/freshness.css" />
+
+  <!-- Driver.js — guided onboarding tour -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css" />
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">📊</div>
+        <span class="nav-logo-text">COT Signal</span>
+      </div>
+
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        <span class="status-text">Loading</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- ═══════════════════════════════════════
+         COT SIGNAL ENGINE TAB
+    ═══════════════════════════════════════ -->
+    <div id="tab-cot" class="tab-panel active">
+      <div class="container">
+
+        <!-- Freshness block (written by data-loader.js) -->
+        <section id="freshness" class="freshness" aria-label="Data freshness" hidden></section>
+
+        <!-- Data load status (written by data-loader.js) -->
+        <div id="dataStatus" class="data-status" role="status">Loading the latest COT report…</div>
+
+        <!-- Pair Dashboard (populated by dashboard.js when data loads) -->
+        <div id="pairDashboard" style="display:none"></div>
+
+        <footer>COT SIGNAL · FOR EDUCATIONAL USE ONLY · NOT FINANCIAL ADVICE</footer>
+      </div>
+    </div><!-- /tab-cot -->
+  </div><!-- /page-wrap -->
+
+  <!-- ═══ FLOATING SIDE NAV ═══ -->
+  <div class="float-nav" id="floatNav">
+    <button class="float-btn" id="floatLegendBtn">
+      <span class="float-btn-icon">📖</span>
+      <span class="float-btn-label">Legend</span>
+      <span class="float-tooltip">Pair Verdict Legend</span>
+    </button>
+  </div>
+
+  <!-- ═══ PAIR VERDICT LEGEND MODAL ═══ -->
+  <div class="legend-overlay" id="legendOverlay" aria-modal="true" role="dialog" aria-label="Pair Verdict Legend">
+    <div class="legend-modal" id="legendModal">
+      <div class="legend-modal-header">
+        <div class="legend-modal-title-group">
+          <div class="legend-modal-eyebrow">Reference Guide</div>
+          <div class="legend-modal-title">Pair Verdict Legend</div>
+        </div>
+        <button class="legend-close-btn" id="legendCloseBtn" aria-label="Close legend">✕</button>
+      </div>
+
+      <div class="legend-modal-body">
+
+        <div class="legend-section-label">Pair Verdict</div>
+
+        <div class="legend-card bull">
+          <div class="legend-card-top">
+            <div class="legend-verdict-icon">📈</div>
+            <div>
+              <div class="legend-card-title bull">▲ BULLISH</div>
+              <div class="legend-card-sub">Base currency is stronger than quote</div>
+            </div>
+          </div>
+          <p class="legend-card-body">The base currency's composite COT score significantly outweighs the quote. Institutional positioning favours upward pressure on the pair.</p>
+          <div class="legend-action bull">
+            <span class="legend-action-label">Action</span>
+            Look for long setups — buy dips toward key support with macro and technical confluence.
+          </div>
+        </div>
+
+        <div class="legend-card bear">
+          <div class="legend-card-top">
+            <div class="legend-verdict-icon">📉</div>
+            <div>
+              <div class="legend-card-title bear">▼ BEARISH</div>
+              <div class="legend-card-sub">Base currency is weaker than quote</div>
+            </div>
+          </div>
+          <p class="legend-card-body">The quote currency's composite score dominates. Institutional positioning favours downward pressure on the pair.</p>
+          <div class="legend-action bear">
+            <span class="legend-action-label">Action</span>
+            Look for short setups — sell rallies toward resistance with confirmation.
+          </div>
+        </div>
+
+        <div class="legend-card neutral">
+          <div class="legend-card-top">
+            <div class="legend-verdict-icon">➡️</div>
+            <div>
+              <div class="legend-card-title neutral">■ CONTESTED / NEUTRAL</div>
+              <div class="legend-card-sub">No clear directional edge</div>
+            </div>
+          </div>
+          <p class="legend-card-body">Scores are too close to justify a direction, OR the z-score and COT Index structural signals are pointing opposite ways — the system has neutralised the bias.</p>
+          <div class="legend-action neutral">
+            <span class="legend-action-label">Action</span>
+            Stand aside. Wait for signals to converge before committing capital.
+          </div>
+        </div>
+
+        <div class="legend-section-label" style="margin-top:28px">Conviction Tiers</div>
+
+        <div class="legend-tier-card tier-high">
+          <div class="legend-tier-header">
+            <span class="legend-tier-badge high">HIGH CONVICTION</span>
+            <span class="legend-tier-icon">🟢</span>
+          </div>
+          <p class="legend-tier-body">Z-score momentum <em>and</em> COT Index historical positioning fully agree. All analytical layers point the same direction. Highest-quality signal environment — manage risk normally and look for technical triggers.</p>
+        </div>
+
+        <div class="legend-tier-card tier-moderate">
+          <div class="legend-tier-header">
+            <span class="legend-tier-badge moderate">MODERATE</span>
+            <span class="legend-tier-icon">🟡</span>
+          </div>
+          <p class="legend-tier-body">Directional lean is present but not structurally confirmed by a COT Index extreme. Apply reduced position sizing and require stronger technical confirmation before full commitment.</p>
+        </div>
+
+        <div class="legend-tier-card tier-low">
+          <div class="legend-tier-header">
+            <span class="legend-tier-badge low">LOW CONVICTION</span>
+            <span class="legend-tier-icon">⚠️</span>
+          </div>
+          <p class="legend-tier-body">Short-term z-score and COT Index structural context are pulling in opposite directions. Transitional market phase. COT Index wins the hierarchy — the effective bias is adjusted. Do not trade full size. Wait for convergence.</p>
+        </div>
+
+        <div class="legend-tier-card tier-extreme">
+          <div class="legend-tier-header">
+            <span class="legend-tier-badge extreme">EXTREME RISK</span>
+            <span class="legend-tier-icon">⛔</span>
+          </div>
+          <p class="legend-tier-body">Two scenarios trigger this: <strong>(A) Opposing extreme</strong> — COT Index flags a historically extreme position that directly contradicts the z-score direction. Avoid aggressive entries. Protect existing positions. <strong>(B) Confirmed extreme</strong> — the extreme and z-score agree, creating a high-conviction contrarian or exhaustion setup — but timing is critical. Never chase. Wait for a technical trigger.</p>
+        </div>
+
+        <div class="legend-section-label" style="margin-top:28px">COT Index Zones</div>
+
+        <div class="legend-index-scale">
+          <div class="legend-scale-track">
+            <div class="legend-scale-zone extreme-short">
+              <span class="legend-scale-range">0 – 20</span>
+              <span class="legend-scale-name">Extreme Short</span>
+            </div>
+            <div class="legend-scale-zone trend-zone">
+              <span class="legend-scale-range">20 – 80</span>
+              <span class="legend-scale-name">Trend Zone</span>
+            </div>
+            <div class="legend-scale-zone extreme-long">
+              <span class="legend-scale-range">80 – 100</span>
+              <span class="legend-scale-name">Extreme Long</span>
+            </div>
+          </div>
+          <div class="legend-scale-notes">
+            <div class="legend-scale-note bull">
+              <span class="legend-note-dot bull"></span>
+              <span><strong>0–20 · Extreme Short</strong> — Speculators are near maximum short. Historically precedes sharp upside moves. Contrarian bullish signal.</span>
+            </div>
+            <div class="legend-scale-note neutral">
+              <span class="legend-note-dot neutral"></span>
+              <span><strong>20–80 · Trend Zone</strong> — Positioning is not at a historical extreme. Follow z-score momentum direction. No structural override.</span>
+            </div>
+            <div class="legend-scale-note bear">
+              <span class="legend-note-dot bear"></span>
+              <span><strong>80–100 · Extreme Long</strong> — Speculators are near maximum long. Crowded trade. Elevated reversal risk. Reversal watch signal.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-section-label" style="margin-top:28px">Pair Score Formula</div>
+
+        <div class="legend-formula-block">
+          <div class="legend-formula-line">
+            <span class="legend-f-label">Pair Score</span>
+            <span class="legend-f-eq">=</span>
+            <span class="legend-f-val">Base Currency Score − Quote Currency Score</span>
+          </div>
+          <div class="legend-formula-line">
+            <span class="legend-f-label">Positive result</span>
+            <span class="legend-f-eq">→</span>
+            <span class="legend-f-val bull">Base stronger · Pair Bullish</span>
+          </div>
+          <div class="legend-formula-line">
+            <span class="legend-f-label">Negative result</span>
+            <span class="legend-f-eq">→</span>
+            <span class="legend-f-val bear">Quote stronger · Pair Bearish</span>
+          </div>
+          <div class="legend-formula-line">
+            <span class="legend-f-label">Near zero (±1)</span>
+            <span class="legend-f-eq">→</span>
+            <span class="legend-f-val neutral">No edge · Neutral / Stand aside</span>
+          </div>
+          <div class="legend-formula-note">
+            The COT Index pair-level check runs after this. If structural extremes contradict the pair score, the bias is adjusted and a conflict warning is shown.
+          </div>
+        </div>
+
+        <div class="legend-section-label" style="margin-top:28px">Velocity Warning</div>
+
+        <div class="legend-velocity-block">
+          <div class="legend-velocity-row warn">
+            <span class="legend-velocity-icon">⚠️</span>
+            <div>
+              <strong>Rapid shift (≥ 50% WoW change in NC Net)</strong>
+              <p>Positioning moved unusually fast in one week. Could be forced liquidation or early reversal. Verify with the next COT release before assuming trend continuation.</p>
+            </div>
+          </div>
+          <div class="legend-velocity-row extreme">
+            <span class="legend-velocity-icon">🚨</span>
+            <div>
+              <strong>Extreme shift (≥ 75% WoW change in NC Net)</strong>
+              <p>Exceptional single-week move. Treat current positioning as a snapshot in transition, not a confirmed new directional trend. High uncertainty environment.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-footer-note">
+          For educational use only · Not financial advice · COT Analyzer Professional Edition
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAIR DETAIL DRAWER ═══ -->
+  <div id="pairDetailOverlay">
+    <div id="pairDetailContent"></div>
+  </div>
+
+  <!-- Scripts: each file depends on those loaded before it -->
+  <script src="js/utils.js"></script>
+  <script src="js/freshness.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/data-loader.js"></script>
+
+</body>
+</html>

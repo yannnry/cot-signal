@@ -1,0 +1,84 @@
+# Checks the CFTC for a new Commitments of Traders report and publishes the page.
+# Runs by itself; nothing to do weekly. A failed run shows a red ❌ in the
+# Actions tab and GitHub e-mails the repository owner.
+name: Update COT data
+
+on:
+  schedule:
+    # Times are UTC. Normal release: Friday 3:30 pm US Eastern = 19:30 or 20:30 UTC.
+    - cron: '*/30 19-23 * * 5'   # every 30 min, Fri 19:00–23:30 UTC (Sat 3:00–7:30 am Manila)
+    - cron: '*/30 0-2 * * 6'     # every 30 min, Sat 00:00–02:30 UTC
+    - cron: '15 */3 * * *'       # every 3 hours, any day (holiday and twice-weekly releases)
+  workflow_dispatch:             # "Run workflow" button for a manual run
+    inputs:
+      crosscheck:
+        description: 'Also compare the latest week with Tradingster'
+        type: boolean
+        default: false
+      force:
+        description: 'Rebuild even if the report date is not newer'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write    # save new data to the repository
+  pages: write       # publish the site
+  id-token: write    # required by GitHub Pages
+
+concurrency:
+  group: update-cot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check for a new report
+        id: fetch
+        continue-on-error: true      # still publish status.json so the page shows the problem
+        env:
+          CFTC_APP_TOKEN: ${{ secrets.CFTC_APP_TOKEN }}   # optional; leave unset
+        run: |
+          ARGS=""
+          if [ "${{ inputs.crosscheck }}" = "true" ]; then ARGS="$ARGS --crosscheck"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          node fetcher/run.js $ARGS
+
+      - name: Save new data to the repository (only when cot.json changed)
+        run: |
+          if ! git diff --quiet -- data/cot.json; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/cot.json data/status.json
+            git commit -m "COT data: report $(node -p "require('./data/cot.json').reportDate")"
+            git push
+          else
+            echo "No new report; nothing to commit."
+          fi
+
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          cp -r index.html report.html css js data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Mark the run as failed if the check failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "The COT check failed. See data/status.json on the site, or the log of the step above."
+          exit 1

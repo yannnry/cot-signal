@@ -1,0 +1,16 @@
+Step 2 checks (run 28 Nov 2026 in the build sandbox; online libraries blocked there, so the tour was not exercised)
+
+Freshness rules (14 cases), run with the computer clock set to Manila, New York, Los Angeles, UTC and UTC+14: all pass
+  - 17 Nov report -> published Sat 21 Nov 4:30 am Manila / Fri 20 Nov 3:30 pm ET -> weekend Sat 21 - Sun 22 Nov 2026
+  - Monday 30 Nov release (24 Nov report) -> Tue 1 Dec 4:30 am Manila -> weekend Sat 5 - Sun 6 Dec 2026
+  - summer time: 14 Apr report -> Fri 17 Apr 3:30 pm ET = Sat 18 Apr 3:30 am Manila
+  - month and year boundaries; plain dates never shift
+Browser (desktop 1280 px and phone 390 px), simulated clock and test status files:
+  A sample files as shipped -> red "older than expected" + grey "sample data" banners, 28 rows
+  B fresh -> no banners, navbar "Up to date"
+  C 6+ hours past the due time -> amber "next report is late"
+  D updater silent > 26 h + failed update + gap warning -> two red banners + amber note
+  E newer report appears, tab regains focus -> page switches from 7 Apr to 14 Apr by itself, open drawer closes
+  F newer report announced but its file is broken -> old data stays, red banner + message
+  G cot.json missing -> red load message, navbar "Out of date"
+Regression: 28 pair verdicts still identical to the original app (step1-regression.txt rerun).

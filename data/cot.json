@@ -1,0 +1,3207 @@
+{
+ "schema": 1,
+ "reportDate": "2026-04-14",
+ "sampleOf": "spreadsheet",
+ "currencies": {
+  "AUD": {
+   "code": "232741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 27175,
+     "nc_short": 81757,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 26602,
+     "nc_short": 76545,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 26243,
+     "nc_short": 74615,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 25507,
+     "nc_short": 74853,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 20997,
+     "nc_short": 80074,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 21572,
+     "nc_short": 82752,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 23969,
+     "nc_short": 87124,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 23997,
+     "nc_short": 93941,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 21194,
+     "nc_short": 90584,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 23249,
+     "nc_short": 95811,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 25539,
+     "nc_short": 95629,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 23272,
+     "nc_short": 97586,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 21233,
+     "nc_short": 96152,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 25066,
+     "nc_short": 106321,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 26506,
+     "nc_short": 104600,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 23988,
+     "nc_short": 107548,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 25631,
+     "nc_short": 113536,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 31668,
+     "nc_short": 126555,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 28700,
+     "nc_short": 129290,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 29677,
+     "nc_short": 112360,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 32200,
+     "nc_short": 111431,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 40276,
+     "nc_short": 91436,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 41994,
+     "nc_short": 101584,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 41713,
+     "nc_short": 106319,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 47717,
+     "nc_short": 105522,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 50324,
+     "nc_short": 109902,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 51794,
+     "nc_short": 117558,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 41715,
+     "nc_short": 115649,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 50360,
+     "nc_short": 121936,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 43114,
+     "nc_short": 121741,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 45721,
+     "nc_short": 121577,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 43918,
+     "nc_short": 128094,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 45868,
+     "nc_short": 129261,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 57569,
+     "nc_short": 120516,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 67640,
+     "nc_short": 89535,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 70657,
+     "nc_short": 92255,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 77497,
+     "nc_short": 98713,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 80491,
+     "nc_short": 99451,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 83955,
+     "nc_short": 102801,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 85759,
+     "nc_short": 99770,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 109806,
+     "nc_short": 102660,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 118751,
+     "nc_short": 92633,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 112766,
+     "nc_short": 79557,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 117820,
+     "nc_short": 71889,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 121661,
+     "nc_short": 69017,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 136515,
+     "nc_short": 68753,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 121394,
+     "nc_short": 67197,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 136074,
+     "nc_short": 67013,
+     "c_long": 83769,
+     "c_short": 177541
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 132629,
+     "nc_short": 61757,
+     "c_long": 80063,
+     "c_short": 174430
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 141775,
+     "nc_short": 60269,
+     "c_long": 79251,
+     "c_short": 188292
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 137959,
+     "nc_short": 67146,
+     "c_long": 81872,
+     "c_short": 179219
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 129517,
+     "nc_short": 64442,
+     "c_long": 88824,
+     "c_short": 179640
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 141775,
+      "nc_short": 60269,
+      "c_long": 79251,
+      "c_short": 188292
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 137959,
+      "nc_short": 67146,
+      "c_long": 81872,
+      "c_short": 179219
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 129517,
+      "nc_short": 64442,
+      "c_long": 88824,
+      "c_short": 179640
+     }
+    ],
+    "range": {
+     "hi26": 81506,
+     "lo26": -84176,
+     "hi52": 81506,
+     "lo52": -100590
+    }
+   }
+  },
+  "GBP": {
+   "code": "096742",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 94021,
+     "nc_short": 73531,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 91064,
+     "nc_short": 67105,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 94384,
+     "nc_short": 65149,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 89540,
+     "nc_short": 62324,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 88144,
+     "nc_short": 64151,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 102391,
+     "nc_short": 67012,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 103672,
+     "nc_short": 68457,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 111076,
+     "nc_short": 59442,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 106282,
+     "nc_short": 63425,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 99848,
+     "nc_short": 65453,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 107150,
+     "nc_short": 75751,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 108019,
+     "nc_short": 74825,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 100980,
+     "nc_short": 71789,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 93760,
+     "nc_short": 93190,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 87799,
+     "nc_short": 99827,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 65635,
+     "nc_short": 98938,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 73736,
+     "nc_short": 112829,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 81303,
+     "nc_short": 106488,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 76001,
+     "nc_short": 107354,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 76062,
+     "nc_short": 109202,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 74849,
+     "nc_short": 108454,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 80796,
+     "nc_short": 87376,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 84500,
+     "nc_short": 86464,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 80540,
+     "nc_short": 89434,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 94411,
+     "nc_short": 98887,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 79515,
+     "nc_short": 91144,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 75419,
+     "nc_short": 92194,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 82471,
+     "nc_short": 102733,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 63117,
+     "nc_short": 118136,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 52423,
+     "nc_short": 133427,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 53189,
+     "nc_short": 132446,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 45257,
+     "nc_short": 138478,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 45257,
+     "nc_short": 138478,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 60319,
+     "nc_short": 135834,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 61968,
+     "nc_short": 110466,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 63540,
+     "nc_short": 104739,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 69492,
+     "nc_short": 102699,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 76486,
+     "nc_short": 107024,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 79003,
+     "nc_short": 104273,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 81332,
+     "nc_short": 103312,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 87786,
+     "nc_short": 103948,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 94893,
+     "nc_short": 108804,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 88373,
+     "nc_short": 114183,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 82015,
+     "nc_short": 124419,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 67213,
+     "nc_short": 124285,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 59499,
+     "nc_short": 132185,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 49270,
+     "nc_short": 133467,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 44293,
+     "nc_short": 109808,
+     "c_long": 170509,
+     "c_short": 100179
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 46459,
+     "nc_short": 104881,
+     "c_long": 162128,
+     "c_short": 100941
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 51304,
+     "nc_short": 103969,
+     "c_long": 167652,
+     "c_short": 106244
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 47344,
+     "nc_short": 103698,
+     "c_long": 172233,
+     "c_short": 109535
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 54947,
+     "nc_short": 109671,
+     "c_long": 167315,
+     "c_short": 108067
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 51304,
+      "nc_short": 103969,
+      "c_long": 167652,
+      "c_short": 106244
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 47344,
+      "nc_short": 103698,
+      "c_long": 172233,
+      "c_short": 109535
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 54947,
+      "nc_short": 109671,
+      "c_long": 167315,
+      "c_short": 108067
+     }
+    ],
+    "range": {
+     "hi26": -13911,
+     "lo26": -93221,
+     "hi52": 51634,
+     "lo52": -93221
+    }
+   }
+  },
+  "CAD": {
+   "code": "090741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 18357,
+     "nc_short": 85524,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 16046,
+     "nc_short": 83251,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 16677,
+     "nc_short": 87322,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 23250,
+     "nc_short": 105406,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 22629,
+     "nc_short": 126490,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 22629,
+     "nc_short": 126490,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 18667,
+     "nc_short": 127113,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 19651,
+     "nc_short": 112794,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 28154,
+     "nc_short": 94487,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 25267,
+     "nc_short": 78434,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 22149,
+     "nc_short": 85601,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 20344,
+     "nc_short": 91952,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 21924,
+     "nc_short": 96018,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 23086,
+     "nc_short": 93429,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 20884,
+     "nc_short": 97317,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 23589,
+     "nc_short": 103009,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 20898,
+     "nc_short": 110975,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 19028,
+     "nc_short": 112107,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 20397,
+     "nc_short": 125412,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 16584,
+     "nc_short": 125560,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 18704,
+     "nc_short": 127621,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 20975,
+     "nc_short": 128152,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 18035,
+     "nc_short": 132841,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 29920,
+     "nc_short": 149825,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 29514,
+     "nc_short": 166232,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 27162,
+     "nc_short": 164755,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 28098,
+     "nc_short": 173206,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 28366,
+     "nc_short": 178410,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 27186,
+     "nc_short": 186698,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 23151,
+     "nc_short": 180786,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 24252,
+     "nc_short": 173351,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 21438,
+     "nc_short": 171852,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 19047,
+     "nc_short": 169094,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 15794,
+     "nc_short": 146394,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 25653,
+     "nc_short": 112293,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 41739,
+     "nc_short": 97532,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 52787,
+     "nc_short": 93298,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 56931,
+     "nc_short": 97516,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 62705,
+     "nc_short": 104955,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 59456,
+     "nc_short": 101241,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 77169,
+     "nc_short": 93215,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 77397,
+     "nc_short": 75267,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 84554,
+     "nc_short": 71278,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 89601,
+     "nc_short": 63775,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 92812,
+     "nc_short": 65234,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 94008,
+     "nc_short": 72958,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 93899,
+     "nc_short": 57740,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 66507,
+     "nc_short": 65621,
+     "c_long": 144314,
+     "c_short": 150520
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 62382,
+     "nc_short": 63984,
+     "c_long": 80788,
+     "c_short": 82159
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 56421,
+     "nc_short": 89105,
+     "c_long": 121227,
+     "c_short": 87241
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 60714,
+     "nc_short": 116362,
+     "c_long": 139988,
+     "c_short": 81950
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 54249,
+     "nc_short": 132521,
+     "c_long": 165386,
+     "c_short": 87009
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 56421,
+      "nc_short": 89105,
+      "c_long": 121227,
+      "c_short": 87241
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 60714,
+      "nc_short": 116362,
+      "c_long": 139988,
+      "c_short": 81950
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 54249,
+      "nc_short": 132521,
+      "c_long": 165386,
+      "c_short": 87009
+     }
+    ],
+    "range": {
+     "hi26": 36159,
+     "lo26": -159512,
+     "hi52": 36159,
+     "lo52": -159512
+    }
+   }
+  },
+  "EUR": {
+   "code": "099741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 196205,
+     "nc_short": 131177,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 196388,
+     "nc_short": 120591,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 194192,
+     "nc_short": 118473,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 209549,
+     "nc_short": 124775,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 206042,
+     "nc_short": 131589,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 204326,
+     "nc_short": 124852,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 202786,
+     "nc_short": 120022,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 208754,
+     "nc_short": 115729,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 220811,
+     "nc_short": 119258,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 223791,
+     "nc_short": 112656,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 224979,
+     "nc_short": 117442,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 241125,
+     "nc_short": 120529,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 242096,
+     "nc_short": 113875,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 248380,
+     "nc_short": 122865,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 248841,
+     "nc_short": 125482,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 247357,
+     "nc_short": 131398,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 246299,
+     "nc_short": 130868,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 252719,
+     "nc_short": 133974,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 258386,
+     "nc_short": 135347,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 255660,
+     "nc_short": 136068,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 258049,
+     "nc_short": 132372,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 253261,
+     "nc_short": 135502,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 252472,
+     "nc_short": 138127,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 252530,
+     "nc_short": 135161,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 255907,
+     "nc_short": 137542,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 243010,
+     "nc_short": 134685,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 244507,
+     "nc_short": 132755,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 250400,
+     "nc_short": 143067,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 252542,
+     "nc_short": 160747,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 235920,
+     "nc_short": 162331,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 243961,
+     "nc_short": 144954,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 244392,
+     "nc_short": 150321,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 249672,
+     "nc_short": 141219,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 268118,
+     "nc_short": 129330,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 277002,
+     "nc_short": 132099,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 293179,
+     "nc_short": 133288,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 294738,
+     "nc_short": 137273,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 298253,
+     "nc_short": 135441,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 283592,
+     "nc_short": 150936,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 275235,
+     "nc_short": 163540,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 290336,
+     "nc_short": 158202,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 302301,
+     "nc_short": 138940,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 318704,
+     "nc_short": 138399,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 311549,
+     "nc_short": 137069,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 294873,
+     "nc_short": 138017,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 294586,
+     "nc_short": 158088,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 265686,
+     "nc_short": 160542,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 212886,
+     "nc_short": 191754,
+     "c_long": 435130,
+     "c_short": 493563
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 200025,
+     "nc_short": 190746,
+     "c_long": 444118,
+     "c_short": 490876
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 200168,
+     "nc_short": 199661,
+     "c_long": 462337,
+     "c_short": 499328
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 200946,
+     "nc_short": 208487,
+     "c_long": 464746,
+     "c_short": 497896
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 214639,
+     "nc_short": 188621,
+     "c_long": 465245,
+     "c_short": 527777
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 200168,
+      "nc_short": 199661,
+      "c_long": 462337,
+      "c_short": 499328
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 200946,
+      "nc_short": 208487,
+      "c_long": 464746,
+      "c_short": 497896
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 214639,
+      "nc_short": 188621,
+      "c_long": 465245,
+      "c_short": 527777
+     }
+    ],
+    "range": {
+     "hi26": 180305,
+     "lo26": -7541,
+     "hi52": 180305,
+     "lo52": -7541
+    }
+   }
+  },
+  "JPY": {
+   "code": "097741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 202373,
+     "nc_short": 24559,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 202797,
+     "nc_short": 23585,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 204008,
+     "nc_short": 27149,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 194226,
+     "nc_short": 21958,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 194510,
+     "nc_short": 27180,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 191802,
+     "nc_short": 27790,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 189514,
+     "nc_short": 38365,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 184195,
+     "nc_short": 39600,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 175601,
+     "nc_short": 44724,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 178403,
+     "nc_short": 46126,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 170624,
+     "nc_short": 43286,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 166192,
+     "nc_short": 50037,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 165444,
+     "nc_short": 61862,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 164411,
+     "nc_short": 57766,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 162122,
+     "nc_short": 72879,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 160258,
+     "nc_short": 78252,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 164693,
+     "nc_short": 90459,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 168363,
+     "nc_short": 90782,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 170765,
+     "nc_short": 86281,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 174774,
+     "nc_short": 101516,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 180724,
+     "nc_short": 89081,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 161673,
+     "nc_short": 100262,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 176400,
+     "nc_short": 96900,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 167811,
+     "nc_short": 106346,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 159197,
+     "nc_short": 112890,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 160639,
+     "nc_short": 123473,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 175724,
+     "nc_short": 105310,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 178745,
+     "nc_short": 110630,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 170180,
+     "nc_short": 118915,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 172349,
+     "nc_short": 123873,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 169890,
+     "nc_short": 138733,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 169218,
+     "nc_short": 142701,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 184958,
+     "nc_short": 148540,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 184488,
+     "nc_short": 167040,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 146275,
+     "nc_short": 149217,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 141133,
+     "nc_short": 139910,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 144596,
+     "nc_short": 130528,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 140441,
+     "nc_short": 131626,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 111743,
+     "nc_short": 156907,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 107139,
+     "nc_short": 151968,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 104460,
+     "nc_short": 138393,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 114428,
+     "nc_short": 133650,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 128090,
+     "nc_short": 147196,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 106819,
+     "nc_short": 174599,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 98271,
+     "nc_short": 161077,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 134945,
+     "nc_short": 151520,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 119411,
+     "nc_short": 160798,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 106819,
+     "nc_short": 174599,
+     "c_long": 163975,
+     "c_short": 93973
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 98271,
+     "nc_short": 161077,
+     "c_long": 167443,
+     "c_short": 109542
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 95356,
+     "nc_short": 168228,
+     "c_long": 185944,
+     "c_short": 115237
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 91560,
+     "nc_short": 185302,
+     "c_long": 192103,
+     "c_short": 101707
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 102114,
+     "nc_short": 185322,
+     "c_long": 187189,
+     "c_short": 106141
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 95356,
+      "nc_short": 168228,
+      "c_long": 185944,
+      "c_short": 115237
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 91560,
+      "nc_short": 185302,
+      "c_long": 192103,
+      "c_short": 101707
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 102114,
+      "nc_short": 185322,
+      "c_long": 187189,
+      "c_short": 106141
+     }
+    ],
+    "range": {
+     "hi26": 70414,
+     "lo26": -93742,
+     "hi52": 179212,
+     "lo52": -93742
+    }
+   }
+  },
+  "CHF": {
+   "code": "092741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 5322,
+     "nc_short": 30796,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 5567,
+     "nc_short": 29881,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 5558,
+     "nc_short": 29132,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 7443,
+     "nc_short": 30512,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 7632,
+     "nc_short": 31399,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 5789,
+     "nc_short": 31272,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 7145,
+     "nc_short": 33211,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 9240,
+     "nc_short": 30508,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 7857,
+     "nc_short": 27913,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 8184,
+     "nc_short": 29128,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 7100,
+     "nc_short": 30953,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 8488,
+     "nc_short": 30684,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 9959,
+     "nc_short": 32596,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 8087,
+     "nc_short": 34152,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 9023,
+     "nc_short": 33057,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 6806,
+     "nc_short": 34183,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 6091,
+     "nc_short": 34134,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 6459,
+     "nc_short": 33737,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 6659,
+     "nc_short": 33637,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 8401,
+     "nc_short": 34289,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 6989,
+     "nc_short": 35828,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 6235,
+     "nc_short": 32275,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 8227,
+     "nc_short": 31245,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 8377,
+     "nc_short": 34439,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 7568,
+     "nc_short": 35038,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 8407,
+     "nc_short": 36613,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 7366,
+     "nc_short": 35210,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 9149,
+     "nc_short": 37007,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 8809,
+     "nc_short": 40696,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 7403,
+     "nc_short": 43452,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 8746,
+     "nc_short": 40931,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 7571,
+     "nc_short": 42931,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 6894,
+     "nc_short": 42679,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 8456,
+     "nc_short": 47059,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 9448,
+     "nc_short": 48355,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 8780,
+     "nc_short": 52769,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 8910,
+     "nc_short": 53108,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 11077,
+     "nc_short": 51343,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 13395,
+     "nc_short": 56787,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 12257,
+     "nc_short": 55464,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 9724,
+     "nc_short": 52617,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 9687,
+     "nc_short": 50404,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 9600,
+     "nc_short": 51859,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 10072,
+     "nc_short": 50953,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 11525,
+     "nc_short": 52711,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 12390,
+     "nc_short": 53673,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 12152,
+     "nc_short": 53244,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 8175,
+     "nc_short": 33388,
+     "c_long": 53236,
+     "c_short": 23634
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 7831,
+     "nc_short": 34928,
+     "c_long": 55554,
+     "c_short": 24190
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 9315,
+     "nc_short": 39186,
+     "c_long": 58243,
+     "c_short": 22508
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 10586,
+     "nc_short": 41280,
+     "c_long": 64346,
+     "c_short": 25660
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 9637,
+     "nc_short": 43734,
+     "c_long": 71984,
+     "c_short": 31276
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 9315,
+      "nc_short": 39186,
+      "c_long": 58243,
+      "c_short": 22508
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 10586,
+      "nc_short": 41280,
+      "c_long": 64346,
+      "c_short": 25660
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 9637,
+      "nc_short": 43734,
+      "c_long": 71984,
+      "c_short": 31276
+     }
+    ],
+    "range": {
+     "hi26": -25213,
+     "lo26": -44198,
+     "hi52": -20056,
+     "lo52": -44198
+    }
+   }
+  },
+  "USD": {
+   "code": "098662",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 18696,
+     "nc_short": 19670,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 19093,
+     "nc_short": 19542,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 21251,
+     "nc_short": 22359,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 15539,
+     "nc_short": 16154,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 17583,
+     "nc_short": 18129,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 18406,
+     "nc_short": 18492,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 15748,
+     "nc_short": 15131,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 17027,
+     "nc_short": 15625,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 13215,
+     "nc_short": 16183,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 13283,
+     "nc_short": 19317,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 16873,
+     "nc_short": 21155,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 16208,
+     "nc_short": 20194,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 16262,
+     "nc_short": 19927,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 16925,
+     "nc_short": 20376,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 13960,
+     "nc_short": 18116,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 11399,
+     "nc_short": 18429,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 12729,
+     "nc_short": 18976,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 11359,
+     "nc_short": 17347,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 13158,
+     "nc_short": 19263,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 13645,
+     "nc_short": 18666,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 19192,
+     "nc_short": 24750,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 12491,
+     "nc_short": 25385,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 14032,
+     "nc_short": 24376,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 9726,
+     "nc_short": 23362,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 12456,
+     "nc_short": 25601,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 12279,
+     "nc_short": 27212,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 11137,
+     "nc_short": 26504,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 10607,
+     "nc_short": 26733,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 16645,
+     "nc_short": 32207,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 16004,
+     "nc_short": 31631,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 16893,
+     "nc_short": 33001,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 18448,
+     "nc_short": 34795,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 14444,
+     "nc_short": 30662,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 14778,
+     "nc_short": 28652,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 15895,
+     "nc_short": 20490,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 16688,
+     "nc_short": 20709,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 16652,
+     "nc_short": 20612,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 17671,
+     "nc_short": 21502,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 17929,
+     "nc_short": 21659,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 16003,
+     "nc_short": 22421,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 17945,
+     "nc_short": 22350,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 16610,
+     "nc_short": 17462,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 16131,
+     "nc_short": 16860,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 15416,
+     "nc_short": 15088,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 13295,
+     "nc_short": 15084,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 15061,
+     "nc_short": 20050,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 16384,
+     "nc_short": 22266,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 21426,
+     "nc_short": 17733,
+     "c_long": 8932,
+     "c_short": 13889
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 20457,
+     "nc_short": 16840,
+     "c_long": 10652,
+     "c_short": 15267
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 21708,
+     "nc_short": 18027,
+     "c_long": 11319,
+     "c_short": 16249
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 23084,
+     "nc_short": 17573,
+     "c_long": 7926,
+     "c_short": 14601
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 18970,
+     "nc_short": 13800,
+     "c_long": 8110,
+     "c_short": 13515
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 21708,
+      "nc_short": 18027,
+      "c_long": 11319,
+      "c_short": 16249
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 23084,
+      "nc_short": 17573,
+      "c_long": 7926,
+      "c_short": 14601
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 18970,
+      "nc_short": 13800,
+      "c_long": 8110,
+      "c_short": 13515
+     }
+    ],
+    "range": {
+     "hi26": 5511,
+     "lo26": -16347,
+     "hi52": 5511,
+     "lo52": -16347
+    }
+   }
+  },
+  "NZD": {
+   "code": "112741",
+   "weekly": [
+    {
+     "date": "2025-04-22",
+     "nc_long": 9897,
+     "nc_short": 36792,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-04-29",
+     "nc_long": 12170,
+     "nc_short": 33693,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-06",
+     "nc_long": 10188,
+     "nc_short": 33323,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-13",
+     "nc_long": 10207,
+     "nc_short": 32819,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-20",
+     "nc_long": 9981,
+     "nc_short": 33633,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-05-27",
+     "nc_long": 9093,
+     "nc_short": 33479,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-03",
+     "nc_long": 9531,
+     "nc_short": 33205,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-10",
+     "nc_long": 9312,
+     "nc_short": 30547,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-17",
+     "nc_long": 14571,
+     "nc_short": 15844,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-06-24",
+     "nc_long": 18619,
+     "nc_short": 15849,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-01",
+     "nc_long": 18315,
+     "nc_short": 14165,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-08",
+     "nc_long": 18984,
+     "nc_short": 14063,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-15",
+     "nc_long": 16623,
+     "nc_short": 12988,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-22",
+     "nc_long": 11955,
+     "nc_short": 15117,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-07-29",
+     "nc_long": 13080,
+     "nc_short": 15171,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-05",
+     "nc_long": 11085,
+     "nc_short": 15918,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-12",
+     "nc_long": 11160,
+     "nc_short": 15847,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-19",
+     "nc_long": 12986,
+     "nc_short": 17056,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-08-26",
+     "nc_long": 17143,
+     "nc_short": 23248,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-02",
+     "nc_long": 17462,
+     "nc_short": 23936,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-09",
+     "nc_long": 15479,
+     "nc_short": 24222,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-16",
+     "nc_long": 9251,
+     "nc_short": 27255,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-23",
+     "nc_long": 12295,
+     "nc_short": 33415,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-09-30",
+     "nc_long": 23582,
+     "nc_short": 44207,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-07",
+     "nc_long": 22866,
+     "nc_short": 47289,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-14",
+     "nc_long": 25599,
+     "nc_short": 55340,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-21",
+     "nc_long": 25478,
+     "nc_short": 61753,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-10-28",
+     "nc_long": 24330,
+     "nc_short": 59296,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-04",
+     "nc_long": 25314,
+     "nc_short": 62726,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-11",
+     "nc_long": 28677,
+     "nc_short": 72746,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-18",
+     "nc_long": 24211,
+     "nc_short": 73468,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-11-25",
+     "nc_long": 23477,
+     "nc_short": 75548,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-02",
+     "nc_long": 18394,
+     "nc_short": 71510,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-09",
+     "nc_long": 14333,
+     "nc_short": 71114,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-16",
+     "nc_long": 8129,
+     "nc_short": 56172,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-23",
+     "nc_long": 9596,
+     "nc_short": 53630,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2025-12-30",
+     "nc_long": 8706,
+     "nc_short": 51960,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-06",
+     "nc_long": 12971,
+     "nc_short": 56334,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-13",
+     "nc_long": 9613,
+     "nc_short": 58464,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-20",
+     "nc_long": 13670,
+     "nc_short": 63280,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-01-27",
+     "nc_long": 12074,
+     "nc_short": 59819,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-03",
+     "nc_long": 11883,
+     "nc_short": 46177,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-10",
+     "nc_long": 11801,
+     "nc_short": 46720,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-17",
+     "nc_long": 11183,
+     "nc_short": 46196,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-02-24",
+     "nc_long": 13839,
+     "nc_short": 43406,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-03",
+     "nc_long": 13176,
+     "nc_short": 47510,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-10",
+     "nc_long": 10944,
+     "nc_short": 48055,
+     "c_long": null,
+     "c_short": null
+    },
+    {
+     "date": "2026-03-17",
+     "nc_long": 10998,
+     "nc_short": 34055,
+     "c_long": 49317,
+     "c_short": 25457
+    },
+    {
+     "date": "2026-03-24",
+     "nc_long": 10847,
+     "nc_short": 37853,
+     "c_long": 50393,
+     "c_short": 22699
+    },
+    {
+     "date": "2026-03-31",
+     "nc_long": 10663,
+     "nc_short": 39251,
+     "c_long": 55919,
+     "c_short": 26473
+    },
+    {
+     "date": "2026-04-07",
+     "nc_long": 12636,
+     "nc_short": 48711,
+     "c_long": 59568,
+     "c_short": 22497
+    },
+    {
+     "date": "2026-04-14",
+     "nc_long": 10112,
+     "nc_short": 52388,
+     "c_long": 66965,
+     "c_short": 23253
+    }
+   ],
+   "engineInput": {
+    "weeks": [
+     {
+      "date": "2026-03-31",
+      "nc_long": 10663,
+      "nc_short": 39251,
+      "c_long": 55919,
+      "c_short": 26473
+     },
+     {
+      "date": "2026-04-07",
+      "nc_long": 12636,
+      "nc_short": 48711,
+      "c_long": 59568,
+      "c_short": 22497
+     },
+     {
+      "date": "2026-04-14",
+      "nc_long": 10112,
+      "nc_short": 52388,
+      "c_long": 66965,
+      "c_short": 23253
+     }
+    ],
+    "range": {
+     "hi26": -23057,
+     "lo26": -56781,
+     "hi52": 4921,
+     "lo52": -56781
+    }
+   }
+  }
+ }
+}

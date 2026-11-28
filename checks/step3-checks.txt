@@ -1,0 +1,26 @@
+Step 3 checks (run 28 Nov 2026 in the build sandbox, which cannot reach the CFTC or Tradingster)
+
+Verified against the live CFTC API through a web-fetch tool (not from the fetcher code):
+  - dataset 6dca-aqww field names, incl. tot_rept_positions_short and the CFTC spelling noncomm_postions_spread_all
+  - light query "newest date per contract" returns max_report_date_as_yyyy_mm_dd (tested for NZD 112741: 2026-11-17)
+  - :created_at gives the publish time: USD Index 17 Nov report 2026-11-20T20:30:10Z; 10 Nov report 2026-11-16 (Monday, holiday delay)
+  - AUD 17 Nov 2026: 81,148 + 4,589 + 260,021 = 345,758 total long; 263,208 + 4,589 + 85,514 = 353,311 total short; + non-reportable = open interest 374,281
+
+Offline fetcher tests (test files built from the spreadsheet; spreads set to 0 and missing Commercial cells set to 0,
+so those fields are SYNTHETIC and only test the mechanics), run with computer clock in Manila and New York: 15/15 pass
+  1 first run replaces the sample; engine input equals the old Excel import for all 8 currencies (weeks and ranges)
+  2 nothing new -> cot.json untouched, check time updated
+  3 a total off by 1 contract -> exit code 1, error recorded, old data kept
+  4 one currency missing the new date -> "Waiting" note, nothing published
+  5 good newer report -> published, previous error cleared, CFTC release time used
+  6 a skipped week -> published with "14 days" warning
+  7 extra mid-week report -> weekly series unchanged, note shown
+  8 no creation time -> "first seen by updater" time
+  9 the real AUD 17 Nov row passes every check; a 1-contract change is caught
+ 10 Tradingster reader works on a hand-made page and refuses numbers that do not add up.
+    NOT tested on the real Tradingster page (unreachable from the sandbox).
+End to end: the page engine fed by the fetcher's cot.json gives the same 28 verdicts as the original app.
+
+Spreadsheet notes for step 4 (parity): Commercial long/short are filled only in the last few rows of each tab;
+some consecutive weeks repeat identical NC values (e.g. GBP 2025-11-25 = 2025-12-02, CAD 2025-05-20 = 2025-05-27),
+which may be copy errors in the spreadsheet. The CFTC data will show which.

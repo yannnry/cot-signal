@@ -1,0 +1,30 @@
+AUD/USD  old neutral/-3  new neutral/-3  OK
+GBP/USD  old bull/7  new bull/7  OK
+EUR/USD  old bull/5  new bull/5  OK
+USD/CAD  old neutral/3  new neutral/3  OK
+USD/CHF  old neutral/3  new neutral/3  OK
+USD/JPY  old bear/-3  new bear/-3  OK
+NZD/USD  old neutral/-3  new neutral/-3  OK
+GBP/AUD  old bull/10  new bull/10  OK
+AUD/CAD  old neutral/0  new neutral/0  OK
+EUR/AUD  old bull/8  new bull/8  OK
+AUD/JPY  old bear/-6  new bear/-6  OK
+AUD/CHF  old neutral/0  new neutral/0  OK
+AUD/NZD  old neutral/0  new neutral/0  OK
+GBP/CAD  old bull/10  new bull/10  OK
+EUR/GBP  old neutral/-2  new neutral/-2  OK
+GBP/JPY  old neutral/4  new neutral/4  OK
+GBP/CHF  old bull/10  new bull/10  OK
+GBP/NZD  old bull/10  new bull/10  OK
+EUR/CAD  old bull/8  new bull/8  OK
+CAD/JPY  old bear/-6  new bear/-6  OK
+CAD/CHF  old neutral/0  new neutral/0  OK
+NZD/CAD  old neutral/0  new neutral/0  OK
+EUR/JPY  old bull/2  new bull/2  OK
+EUR/CHF  old bull/8  new bull/8  OK
+EUR/NZD  old bull/8  new bull/8  OK
+CHF/JPY  old bear/-6  new bear/-6  OK
+NZD/JPY  old bear/-6  new bear/-6  OK
+NZD/CHF  old neutral/0  new neutral/0  OK
+
+Full result objects compared (28 pairs, both currencies + pair): identical

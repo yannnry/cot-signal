@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COT Analysis Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!--
+    report.html is a standalone page opened in a new tab.
+    It reads a saved result from localStorage and renders it.
+    All styles are self-contained here so the file works even if
+    the css/ folder is not on the same path as expected.
+  -->
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg:           #0b0f1a;
+      --panel:        #111827;
+      --panel2:       #162032;
+      --text:         #dadada;
+      --muted:        #7b92b8;
+      --border:       rgba(99,130,180,0.18);
+      --gold:         #c9a84c;
+      --gold-light:   #f0d080;
+      --accent:       #3a7bd5;
+      --accent2:      #5b9cf6;
+      --bull:         #4caf82;
+      --bull-soft:    rgba(76,175,130,0.12);
+      --bear:         #e05c6e;
+      --bear-soft:    rgba(224,92,110,0.12);
+      --neutral:      #7b92b8;
+      --neutral-soft: rgba(123,146,184,0.10);
+      --font-body:    "Outfit", sans-serif;
+      --font-display: "Playfair Display", serif;
+      --font-mono:    "JetBrains Mono", monospace;
+      --r-sm: 8px; --r-md: 10px; --r-lg: 12px;
+      --r-xl: 16px; --r-2xl: 20px; --r-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(58,123,213,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58,123,213,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      padding: 11px 20px;
+      background: rgba(11,16,28,0.93);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(99,130,180,0.14);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .toolbar-icon {
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; width: 30px; height: 30px; border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--accent), #1e4fa8);
+      font-size: 14px; box-shadow: 0 2px 8px rgba(58,123,213,0.35);
+    }
+
+    .toolbar-label {
+      color: var(--gold); font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 15px; border: 0; border-radius: var(--r-pill);
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover  { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2354a8);
+      color: #fff; box-shadow: 0 2px 12px rgba(58,123,213,0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 4px 20px rgba(58,123,213,0.55); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+
+    /* ── Layout ── */
+    .report-wrap {
+      position: relative; z-index: 1;
+      width: min(100%, 860px);
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+      min-width: 0; overflow-wrap: break-word; word-break: break-word;
+    }
+
+    /* ── Report header ── */
+    .report-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+      margin-bottom: 32px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-eyebrow {
+      color: var(--gold); font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .report-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 700; line-height: 1.1;
+      background: linear-gradient(135deg, #616161 30%, var(--gold-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .report-meta { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+    .meta-line { color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.8px; }
+    .meta-line strong { color: var(--gold); font-weight: 500; }
+
+    /* ── Section divider ── */
+    .section-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 28px 0 18px; min-width: 0;
+    }
+
+    .section-divider-label {
+      color: var(--gold); font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%;
+    }
+
+    .section-divider-line {
+      flex: 1; height: 1px; min-width: 20px;
+      background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent);
+    }
+
+    /* ── Verdict banner ── */
+    .verdict-banner {
+      position: relative; display: flex; align-items: flex-start;
+      gap: 16px; flex-wrap: wrap;
+      padding: 24px 26px; border-radius: var(--r-2xl); border: 1px solid;
+      overflow: hidden; margin-bottom: 16px;
+    }
+
+    .verdict-banner::before {
+      content: ""; position: absolute; top: -50px; right: -50px;
+      width: 160px; height: 160px; border-radius: 50%; opacity: 0.1; pointer-events: none;
+    }
+
+    .verdict-banner.bull {
+      background: linear-gradient(135deg, rgba(76,175,130,0.14), rgba(76,175,130,0.04));
+      border-color: rgba(76,175,130,0.35);
+    }
+    .verdict-banner.bull::before { background: radial-gradient(circle, var(--bull), transparent); }
+
+    .verdict-banner.bear {
+      background: linear-gradient(135deg, rgba(224,92,110,0.14), rgba(224,92,110,0.04));
+      border-color: rgba(224,92,110,0.35);
+    }
+    .verdict-banner.bear::before { background: radial-gradient(circle, var(--bear), transparent); }
+
+    .verdict-banner.neutral {
+      background: linear-gradient(135deg, rgba(123,146,184,0.14), rgba(123,146,184,0.04));
+      border-color: rgba(123,146,184,0.3);
+    }
+
+    .verdict-left  { position: relative; z-index: 1; flex: 1 1 200px; min-width: 0; }
+    .verdict-reason { position: relative; z-index: 1; color: var(--muted); font-size: 13px; flex: 1 1 180px; min-width: 0; line-height: 1.6; overflow-wrap: break-word; }
+    .verdict-icon  { position: relative; z-index: 1; font-size: 44px; line-height: 1; flex-shrink: 0; }
+
+    .verdict-eyebrow      { color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .verdict-currency-name { color: var(--gold);  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+
+    .verdict-text {
+      font-family: var(--font-display); font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700; line-height: 1; margin-bottom: 8px; overflow-wrap: break-word;
+    }
+
+    .verdict-banner.bull  .verdict-text { color: var(--bull); }
+    .verdict-banner.bear  .verdict-text { color: var(--bear); }
+    .verdict-banner.neutral .verdict-text { color: var(--neutral); }
+
+    /* ── Score bar ── */
+    .score-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; min-width: 0; flex-wrap: nowrap; }
+    .score-label { color: var(--muted); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+    .score-bar-wrap { flex: 1 1 50px; min-width: 30px; height: 7px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.06); }
+    .score-bar-fill { height: 100%; border-radius: 7px; }
+    .score-bar-fill.bull    { background: linear-gradient(90deg, var(--bull), #5bc4b8); }
+    .score-bar-fill.bear    { background: linear-gradient(90deg, var(--bear), #e07a3a); }
+    .score-bar-fill.neutral { background: linear-gradient(90deg, var(--neutral), var(--accent2)); }
+    .score-pct { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+    .score-pct.pos { color: var(--bull); }
+    .score-pct.neg { color: var(--bear); }
+
+    /* ── Panel ── */
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--r-2xl); padding: 20px 22px; margin-bottom: 14px; min-width: 0; overflow: hidden;
+    }
+
+    .panel-title {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 14px; font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600; color: var(--text);
+    }
+
+    .step-badge {
+      padding: 2px 7px; border-radius: 6px;
+      background: rgba(58,123,213,0.2); color: var(--accent2);
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; white-space: nowrap;
+    }
+
+    /* ── Table ── */
+    .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .net-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 460px; }
+    .net-table th {
+      padding: 7px 9px; border-bottom: 1px solid var(--border);
+      color: var(--muted); font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 1.2px; text-transform: uppercase; text-align: left; white-space: nowrap;
+    }
+    .net-table td {
+      padding: 9px; border-bottom: 1px solid rgba(99,130,180,0.07);
+      vertical-align: middle; font-family: var(--font-mono); font-size: 11.5px; white-space: nowrap;
+    }
+    .net-table tr:last-child td { border-bottom: none; }
+
+    /* ── Formula ── */
+    .formula-block {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 12px 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.85;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0;
+    }
+
+    .formula-block + .formula-block { margin-top: 10px; }
+
+    .f-line { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; row-gap: 1px; }
+    .f-label { flex: 1 1 140px; min-width: 0; color: var(--text); overflow-wrap: break-word; }
+    .f-eq    { margin: 0 3px; color: var(--gold); flex-shrink: 0; }
+    .f-val   { color: var(--accent2); overflow-wrap: break-word; }
+    .f-result { font-weight: 600; }
+    .f-result.pos { color: var(--bull); }
+    .f-result.neg { color: var(--bear); }
+
+    .formula-header {
+      color: var(--gold); font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px;
+    }
+
+    .mono { font-family: var(--font-mono); font-size: 11.5px; }
+    .pos  { color: var(--bull); }
+    .neg  { color: var(--bear); }
+
+    /* ── Signals ── */
+    .signals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+
+    .signal-card {
+      padding: 13px 14px; border: 1px solid; border-radius: var(--r-lg);
+      display: flex; flex-direction: column; gap: 0; min-width: 0;
+    }
+    .signal-card.bull    { background: var(--bull-soft);    border-color: rgba(76,175,130,0.25); }
+    .signal-card.bear    { background: var(--bear-soft);    border-color: rgba(224,92,110,0.25); }
+    .signal-card.neutral { background: var(--neutral-soft); border-color: rgba(123,146,184,0.2); }
+
+    .signal-card-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .signal-desc { flex: 1; color: var(--text); font-size: 12px; line-height: 1.4; overflow-wrap: break-word; min-width: 0; }
+    .signal-icon { font-size: 16px; flex-shrink: 0; }
+
+    .signal-note {
+      margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 11px; line-height: 1.5; overflow-wrap: break-word;
+    }
+
+    /* ── COT Index ── */
+    .cot-index-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+
+    .cot-index-card {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 16px 10px; text-align: center;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: var(--r-lg); min-width: 0;
+    }
+    .cot-conviction-card { border-color: rgba(201,168,76,0.2); background: rgba(201,168,76,0.04); }
+
+    .cot-card-label { color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; }
+    .cot-card-value { color: var(--text); font-family: var(--font-mono); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; line-height: 1; }
+
+    .cot-conviction-value {
+      font-family: var(--font-display); font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      font-weight: 600; line-height: 1.2; color: var(--text); overflow-wrap: break-word; text-align: center;
+    }
+    .cot-conviction-value.bull    { color: var(--bull); }
+    .cot-conviction-value.bear    { color: var(--bear); }
+    .cot-conviction-value.neutral { color: var(--muted); }
+
+    .cot-zone-pill {
+      display: inline-block; padding: 2px 8px; border-radius: var(--r-pill);
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap;
+    }
+    .cot-zone-pill.bull    { background: var(--bull-soft);    color: var(--bull);    border: 1px solid rgba(76,175,130,0.3); }
+    .cot-zone-pill.bear    { background: var(--bear-soft);    color: var(--bear);    border: 1px solid rgba(224,92,110,0.3); }
+    .cot-zone-pill.neutral { background: var(--neutral-soft); color: var(--neutral); border: 1px solid rgba(123,146,184,0.2); }
+
+    .cot-index-formula {
+      display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 14px; padding: 9px 12px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: var(--r-md); row-gap: 4px;
+    }
+    .cot-formula-label { color: var(--gold); font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .cot-formula-body  { color: var(--muted); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; overflow-wrap: break-word; min-width: 0; flex: 1 1 0; }
+
+    .cot-scale-track { display: flex; height: 26px; border-radius: var(--r-md); overflow: hidden; margin-bottom: 4px; }
+    .cot-scale-zone  { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3px; }
+    .cot-zone-extreme-bull { width: 20%; background: rgba(76,175,130,0.22); color: var(--bull); }
+    .cot-zone-trend        { width: 60%; background: rgba(123,146,184,0.08); color: var(--muted); }
+    .cot-zone-extreme-bear { width: 20%; background: rgba(224,92,110,0.22); color: var(--bear); }
+
+    .cot-markers-row { position: relative; height: 46px; margin-top: 2px; overflow: hidden; }
+
+    .cot-marker { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .cot-marker-dot       { width: 3px; height: 11px; border-radius: 2px; }
+    .cot-marker-dot-split {
+      width: 3px; height: 11px; border-radius: 2px;
+      background: linear-gradient(to bottom, var(--gold) 50%, var(--accent2) 50%);
+    }
+
+    .cot-marker-26 .cot-marker-dot { background: var(--gold); }
+    .cot-marker-52 .cot-marker-dot { background: var(--accent2); }
+
+    .cot-marker-value { font-family: var(--font-mono); font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .cot-marker-26 .cot-marker-value { color: var(--gold); }
+    .cot-marker-52 .cot-marker-value { color: var(--accent2); }
+
+    .cot-marker-value-split {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500; white-space: nowrap;
+      background: linear-gradient(to bottom, var(--gold) 50%, var(--accent2) 50%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .cot-marker-tag       { font-family: var(--font-mono); font-size: 9px; opacity: 0.7; white-space: nowrap; }
+    .cot-marker-26 .cot-marker-tag { color: var(--gold); }
+    .cot-marker-52 .cot-marker-tag { color: var(--accent2); }
+
+    .cot-marker-tag-split {
+      font-family: var(--font-mono); font-size: 9px; opacity: 0.85; white-space: nowrap;
+      background: linear-gradient(to right, var(--gold) 48%, var(--accent2) 52%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .cot-zone-legend { display: flex; flex-wrap: wrap; gap: 7px 16px; margin-top: 6px; }
+    .cot-legend-item { display: flex; align-items: center; gap: 6px; color: var(--muted); font-family: var(--font-mono); font-size: 10px; }
+    .cot-legend-dot  { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .cot-legend-item.bull    .cot-legend-dot { background: var(--bull); }
+    .cot-legend-item.bear    .cot-legend-dot { background: var(--bear); }
+    .cot-legend-item.neutral .cot-legend-dot { background: var(--neutral); }
+
+    /* ── Summary box ── */
+    .summary-box {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 16px 18px; font-size: 13px; line-height: 1.7; color: var(--muted); overflow-wrap: break-word;
+    }
+    .summary-box p + p { margin-top: 12px; }
+    .summary-box strong { color: var(--text); font-weight: 600; }
+    .divider { height: 1px; margin: 12px 0; background: var(--border); }
+
+    /* ── Pair verdict ── */
+    .pair-verdict {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding: 22px 24px; border-radius: var(--r-2xl); border: 1px solid;
+      margin-bottom: 14px; min-width: 0;
+    }
+    .pair-verdict.bull    { background: linear-gradient(135deg, rgba(76,175,130,0.14), rgba(76,175,130,0.04)); border-color: rgba(76,175,130,0.35); }
+    .pair-verdict.bear    { background: linear-gradient(135deg, rgba(224,92,110,0.14), rgba(224,92,110,0.04)); border-color: rgba(224,92,110,0.35); }
+    .pair-verdict.neutral { background: linear-gradient(135deg, rgba(123,146,184,0.14), rgba(123,146,184,0.04)); border-color: rgba(123,146,184,0.3); }
+
+    .pair-left { min-width: 0; flex: 1 1 200px; }
+    .pair-tag  { color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .pair-verdict.bull .pair-tag    { color: var(--bull); }
+    .pair-verdict.bear .pair-tag    { color: var(--bear); }
+
+    .pair-title {
+      font-family: var(--font-display); font-size: clamp(1.3rem, 5vw, 1.8rem);
+      font-weight: 700; line-height: 1.1; color: var(--text); margin-bottom: 6px; overflow-wrap: break-word;
+    }
+    .pair-subtitle { color: var(--muted); font-size: 13px; line-height: 1.6; overflow-wrap: break-word; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .pair-chip {
+      padding: 3px 9px; border: 1px solid var(--border); border-radius: 20px;
+      background: var(--panel2); color: var(--muted); font-family: var(--font-mono); font-size: 10px; white-space: nowrap;
+    }
+    .pair-chip.bull    { background: var(--bull-soft);    color: var(--bull);    border-color: rgba(76,175,130,0.4); }
+    .pair-chip.bear    { background: var(--bear-soft);    color: var(--bear);    border-color: rgba(224,92,110,0.4); }
+    .pair-chip.neutral { background: var(--neutral-soft); color: var(--neutral); border-color: rgba(123,146,184,0.25); }
+
+    .trend-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      padding: 3px 9px; border: 1px solid var(--border); border-radius: 20px;
+      background: var(--panel2); color: var(--muted); font-family: var(--font-mono); font-size: 10px;
+    }
+    .chip.active-bull { background: var(--bull-soft); color: var(--bull); border-color: rgba(76,175,130,0.4); }
+    .chip.active-bear { background: var(--bear-soft); color: var(--bear); border-color: rgba(224,92,110,0.4); }
+
+    /* ── Pair COT block ── */
+    .pair-cot-block { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--panel2); min-width: 0; }
+    .pair-cot-title { margin-bottom: 8px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .pair-cot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 7px 0; border-bottom: 1px solid rgba(99,130,180,0.08); }
+    .pair-cot-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pair-cot-currency { color: var(--gold); font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; min-width: 36px; flex-shrink: 0; }
+
+    /* ── Empty / error state ── */
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 60vh; text-align: center; padding: 40px 20px; }
+    .empty-icon  { font-size: 48px; opacity: 0.4; }
+    .empty-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--muted); }
+    .empty-desc  { color: var(--muted); font-size: 13px; max-width: 340px; line-height: 1.7; }
+
+    /* ── Footer ── */
+    .report-footer {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-label { color: rgba(123,146,184,0.4); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .report-wrap    { padding: 20px 14px 60px; }
+      .report-header  { flex-direction: column; gap: 10px; }
+      .report-meta    { text-align: left; }
+      .verdict-banner { padding: 16px 14px; gap: 12px; }
+      .verdict-icon   { display: none; }
+      .verdict-reason { flex: 1 1 100%; }
+      .pair-verdict   { padding: 16px 14px; gap: 10px; }
+      .cot-index-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .cot-conviction-card { grid-column: 1 / -1; }
+      .signals-grid   { grid-template-columns: 1fr; gap: 8px; }
+      .formula-block  { font-size: 11px; padding: 10px 12px; }
+      .f-label        { flex: 1 1 100%; font-size: 10.5px; color: var(--muted); margin-bottom: 1px; }
+      .cot-index-formula { flex-direction: column; gap: 3px; }
+      .cot-formula-body  { font-size: 10.5px; }
+      .toolbar        { padding: 9px 12px; gap: 8px; }
+      .btn            { padding: 7px 12px; font-size: 12px; }
+    }
+
+    @media (max-width: 420px) {
+      .report-wrap    { padding: 16px 12px 50px; }
+      .report-title   { font-size: clamp(1.3rem, 7vw, 1.6rem); }
+      .verdict-banner { padding: 13px 12px; }
+      .verdict-text   { font-size: clamp(1.1rem, 7vw, 1.4rem); }
+      .pair-verdict   { padding: 13px 12px; }
+      .pair-title     { font-size: clamp(1.05rem, 6.5vw, 1.3rem); }
+      .cot-index-grid { grid-template-columns: 1fr; }
+      .cot-conviction-card { grid-column: auto; }
+      .cot-card-value { font-size: 1.5rem; }
+      .formula-block  { font-size: 10.5px; padding: 9px 10px; line-height: 1.75; }
+      .f-label        { font-size: 10px; }
+      .net-table      { min-width: 400px; }
+      .net-table th   { font-size: 8.5px; padding: 6px 7px; }
+      .net-table td   { font-size: 11px; padding: 7px; }
+      .signal-card    { padding: 11px 11px; }
+      .signal-desc    { font-size: 11.5px; }
+      .signal-note    { font-size: 10px; }
+      .toolbar-label  { display: none; }
+    }
+
+    @media print {
+      body { background: #fff; color: #1a1a2e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body::before { display: none; }
+      .toolbar { display: none; }
+      .report-wrap { padding: 20px 0; width: 100%; }
+      .panel, .formula-block, .summary-box, .cot-index-card, .pair-cot-block { page-break-inside: avoid; }
+      @page { margin: 18mm 15mm; size: A4; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-icon">📊</div>
+      <span class="toolbar-label">COT Analyzer · Report View</span>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn btn-ghost" onclick="window.close()">✕ Close</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </div>
+
+  <div class="report-wrap" id="reportContent">
+    <!-- Populated by JS below -->
+  </div>
+
+  <script>
+    /* ============================================================
+       Utilities — mirrors utils.js so report.html is self-contained
+       ============================================================ */
+
+    function formatNumber(n) { return new Intl.NumberFormat('en-US').format(n); }
+    function formatSigned(n) { return `${n >= 0 ? '+' : ''}${formatNumber(n)}`; }
+    function getClass(n)     { return n > 0 ? 'pos' : n < 0 ? 'neg' : ''; }
+
+    function formatDate(value) {
+      if (!value) return '—';
+      const date = new Date(`${value}T00:00:00`);
+      if (isNaN(date)) return '—';
+      return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
+    }
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    /* ============================================================
+       Render helpers
+       ============================================================ */
+
+    function renderNetTable(result) {
+      const rows = result.weeks.map((week, i) => {
+        if (!week.nc_long && !week.nc_short && !week.c_long && !week.c_short) return '';
+        const label = week.date ? formatDate(week.date) : `Week ${i + 1}`;
+        return `<tr>
+          <td><span class="mono" style="color:var(--muted)">${label}</span></td>
+          <td class="mono">${formatNumber(week.nc_long)}</td>
+          <td class="mono">${formatNumber(week.nc_short)}</td>
+          <td class="mono ${getClass(week.nc_net)}">${formatSigned(week.nc_net)}</td>
+          <td class="mono">${formatNumber(week.c_long)}</td>
+          <td class="mono">${formatNumber(week.c_short)}</td>
+          <td class="mono ${getClass(week.c_net)}">${formatSigned(week.c_net)}</td>
+        </tr>`;
+      }).join('');
+
+      return `<div class="table-scroll-wrap">
+        <table class="net-table">
+          <thead><tr>
+            <th>Date</th><th>NC Long</th><th>NC Short</th><th>NC Net</th>
+            <th>COM Long</th><th>COM Short</th><th>COM Net</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function renderFormulaRows(result) {
+      let html = '';
+      for (let i = 0; i < result.filledWeeks.length - 1; i++) {
+        const prev    = result.filledWeeks[i];
+        const curr    = result.filledWeeks[i + 1];
+        const ncDelta = curr.nc_net - prev.nc_net;
+        const cDelta  = curr.c_net  - prev.c_net;
+        html += `<div style="margin-bottom:10px">
+          <div class="formula-header">${formatDate(prev.date)} → ${formatDate(curr.date)}</div>
+          <div class="formula-block">
+            <div class="f-line"><span class="f-label">NC Net (${formatDate(prev.date)})</span><span class="f-eq">=</span><span class="f-val">${formatNumber(prev.nc_long)} − ${formatNumber(prev.nc_short)}</span><span class="f-eq">=</span><span class="f-result ${getClass(prev.nc_net)}">${formatSigned(prev.nc_net)}</span></div>
+            <div class="f-line"><span class="f-label">NC Net (${formatDate(curr.date)})</span><span class="f-eq">=</span><span class="f-val">${formatNumber(curr.nc_long)} − ${formatNumber(curr.nc_short)}</span><span class="f-eq">=</span><span class="f-result ${getClass(curr.nc_net)}">${formatSigned(curr.nc_net)}</span></div>
+            <div class="f-line"><span class="f-label">NC Net Change (WoW)</span><span class="f-eq">=</span><span class="f-val">${formatSigned(curr.nc_net)} − ${formatSigned(prev.nc_net)}</span><span class="f-eq">=</span><span class="f-result ${getClass(ncDelta)}">${formatSigned(ncDelta)}</span></div>
+            <div style="height:3px"></div>
+            <div class="f-line"><span class="f-label">COM Net (${formatDate(prev.date)})</span><span class="f-eq">=</span><span class="f-val">${formatNumber(prev.c_long)} − ${formatNumber(prev.c_short)}</span><span class="f-eq">=</span><span class="f-result ${getClass(prev.c_net)}">${formatSigned(prev.c_net)}</span></div>
+            <div class="f-line"><span class="f-label">COM Net (${formatDate(curr.date)})</span><span class="f-eq">=</span><span class="f-val">${formatNumber(curr.c_long)} − ${formatNumber(curr.c_short)}</span><span class="f-eq">=</span><span class="f-result ${getClass(curr.c_net)}">${formatSigned(curr.c_net)}</span></div>
+            <div class="f-line"><span class="f-label">COM Net Change (WoW)</span><span class="f-eq">=</span><span class="f-val">${formatSigned(curr.c_net)} − ${formatSigned(prev.c_net)}</span><span class="f-eq">=</span><span class="f-result ${getClass(cDelta)}">${formatSigned(cDelta)}</span></div>
+          </div>
+        </div>`;
+      }
+      return html;
+    }
+
+    function renderSignals(signals) {
+      return `<div class="signals-grid">
+        ${signals.map((s) => `
+          <div class="signal-card ${s.type}">
+            <div class="signal-card-row">
+              <span class="signal-desc">${s.desc}</span>
+              <span class="signal-icon">${s.type === 'bull' ? '📈' : s.type === 'bear' ? '📉' : '➡️'}</span>
+            </div>
+            ${s.note ? `<div class="signal-note">${s.note}</div>` : ''}
+          </div>`).join('')}
+      </div>`;
+    }
+
+    function renderCotIndexSection(cotIndex, currency, currentNcNet) {
+      if (!cotIndex.hasData) return '';
+      const { cotIdx26, zone26, cotIdx52, zone52, conviction, convictionClass } = cotIndex;
+
+      const card26 = cotIdx26 !== null ? `
+        <div class="cot-index-card">
+          <div class="cot-card-label">26-Week Index</div>
+          <div class="cot-card-value">${cotIdx26}</div>
+          <div class="cot-zone-pill ${zone26.signal}">${zone26.label}</div>
+        </div>` : '';
+
+      const card52 = cotIdx52 !== null ? `
+        <div class="cot-index-card">
+          <div class="cot-card-label">52-Week Index</div>
+          <div class="cot-card-value">${cotIdx52}</div>
+          <div class="cot-zone-pill ${zone52.signal}">${zone52.label}</div>
+        </div>` : '';
+
+      const convCard = `
+        <div class="cot-index-card cot-conviction-card">
+          <div class="cot-card-label">Window Agreement</div>
+          <div class="cot-conviction-value ${convictionClass}">${conviction}</div>
+          <div class="cot-zone-pill ${convictionClass}">
+            ${convictionClass === 'bull' ? 'Contrarian Bullish' : convictionClass === 'bear' ? 'Reversal Watch' : 'Trend Continuation'}
+          </div>
+        </div>`;
+
+      /* Scale markers */
+      const COLLISION = 8;
+      let markers = '';
+      if (cotIdx26 !== null && cotIdx52 !== null && Math.abs(cotIdx26 - cotIdx52) < COLLISION) {
+        const left = Math.min(93, Math.max(7, Math.round((cotIdx26 + cotIdx52) / 2)));
+        markers = `<div class="cot-marker" style="left:${left}%;transform:translateX(-50%);">
+          <div class="cot-marker-dot cot-marker-dot-split"></div>
+          <div class="cot-marker-value cot-marker-value-split">${cotIdx26}</div>
+          <div class="cot-marker-tag cot-marker-tag-split">26W · 52W</div>
+        </div>`;
+      } else {
+        const entries = [];
+        if (cotIdx26 !== null) entries.push({ value: cotIdx26, cls: 'cot-marker-26', sub: '26W' });
+        if (cotIdx52 !== null) entries.push({ value: cotIdx52, cls: 'cot-marker-52', sub: '52W' });
+        markers = entries.map((m) => {
+          const left = Math.min(93, Math.max(7, m.value));
+          return `<div class="cot-marker ${m.cls}" style="left:${left}%;transform:translateX(-50%);">
+            <div class="cot-marker-dot"></div>
+            <div class="cot-marker-value">${m.value}</div>
+            <div class="cot-marker-tag">${m.sub}</div>
+          </div>`;
+        }).join('');
+      }
+
+      return `
+        <div class="panel">
+          <div class="panel-title"><span class="step-badge">COT INDEX</span> Historical Context · ${currency}</div>
+          <div class="cot-index-formula">
+            <span class="cot-formula-label">Formula</span>
+            <span class="cot-formula-body">(Current NC Net ${formatSigned(currentNcNet)} − Min) ÷ (Max − Min) × 100</span>
+          </div>
+          <div class="cot-index-grid">${card26}${card52}${convCard}</div>
+          <div style="margin-bottom:6px">
+            <div class="cot-scale-track">
+              <div class="cot-scale-zone cot-zone-extreme-bull"><span>0–20</span><span>Extreme Short</span></div>
+              <div class="cot-scale-zone cot-zone-trend"><span>20–80</span><span>Trend Zone</span></div>
+              <div class="cot-scale-zone cot-zone-extreme-bear"><span>80–100</span><span>Extreme Long</span></div>
+            </div>
+            <div class="cot-markers-row">${markers}</div>
+          </div>
+          <div class="cot-zone-legend">
+            <div class="cot-legend-item bull"><span class="cot-legend-dot"></span>0–20 · Extreme Short → contrarian bullish</div>
+            <div class="cot-legend-item neutral"><span class="cot-legend-dot"></span>20–80 · Trend Zone → follow momentum</div>
+            <div class="cot-legend-item bear"><span class="cot-legend-dot"></span>80–100 · Extreme Long → reversal watch</div>
+          </div>
+        </div>`;
+    }
+
+    function buildCotSummaryText(cotIndex, bias) {
+      const { cotIdx26, zone26, cotIdx52, zone52, conviction, convictionClass } = cotIndex;
+      const parts = [];
+      if (cotIdx26 !== null) parts.push(`26W Index = <strong>${cotIdx26}</strong> (${zone26.label})`);
+      if (cotIdx52 !== null) parts.push(`52W Index = <strong>${cotIdx52}</strong> (${zone52.label})`);
+      const idxStr = parts.join('; ');
+
+      if (convictionClass === 'bull')
+        return `${idxStr}. Both windows confirm <strong style="color:var(--bull)">historically extreme short positioning</strong> — high-conviction contrarian bullish signal reinforcing the ${bias} bias.`;
+      if (convictionClass === 'bear')
+        return `${idxStr}. Both windows flag <strong style="color:var(--bear)">historically extreme long positioning</strong> — crowded trade, <strong>reversal risk</strong>. Proceed with caution.`;
+      if (conviction === 'Mixed — windows disagree')
+        return `${idxStr}. Windows <strong>disagree on extremes</strong> — treat as trend continuation. Follow NC momentum direction.`;
+      return `${idxStr}. Positioning in the <strong>trend continuation zone</strong> — no extreme reading. Follow NC momentum.`;
+    }
+
+    function renderCurrencyBlock(result) {
+      const vClass    = result.bias === 'bull' ? 'bull' : result.bias === 'bear' ? 'bear' : 'neutral';
+      const vText     = result.bias === 'bull' ? '▲ BULLISH' : result.bias === 'bear' ? '▼ BEARISH' : '■ NEUTRAL';
+      const vIcon     = result.bias === 'bull' ? '🐂' : result.bias === 'bear' ? '🐻' : '⚖️';
+      const dispPct   = result.bias === 'bull' ? result.bullPct : result.bias === 'bear' ? result.bearPct : 50;
+
+      const tradeText = result.bias === 'bull'
+        ? '🟢 Favour <strong>buying dips</strong> — look for long setups supported by macro catalysts and technical confirmations.'
+        : result.bias === 'bear'
+        ? '🔴 Favour <strong>selling rallies</strong> — look for short setups. Watch for continued long liquidation as confirmation.'
+        : '⚪ Stand aside or wait for clearer confirmation. The signal is too mixed to trust a directional trade.';
+
+      return `
+        <div style="margin-bottom:28px">
+
+          <div class="verdict-banner ${vClass}">
+            <div class="verdict-left">
+              <div class="verdict-currency-name">${result.currency}</div>
+              <div class="verdict-eyebrow">COT Verdict</div>
+              <div class="verdict-text">${vText}</div>
+              <div class="score-row">
+                <span class="score-label" style="color:var(--bull)">Bull</span>
+                <div class="score-bar-wrap">
+                  <div class="score-bar-fill ${vClass}" style="width:${dispPct}%"></div>
+                </div>
+                <span class="score-pct ${result.bias === 'bull' ? 'pos' : result.bias === 'bear' ? 'neg' : ''}">${dispPct}%</span>
+                <span class="score-label" style="color:var(--bear)">Bear</span>
+              </div>
+            </div>
+            <div class="verdict-reason">${result.reasonText}</div>
+            <div class="verdict-icon">${vIcon}</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="step-badge">STEP 1</span> Net Position Calculation</div>
+            ${renderNetTable(result)}
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="step-badge">STEP 2</span> Mathematical Breakdown — Week-over-Week</div>
+            ${renderFormulaRows(result)}
+            <div class="formula-block" style="margin-top:4px">
+              <div class="f-line"><span class="f-label">NC Net Δ (latest WoW)</span><span class="f-eq">=</span><span class="f-result ${getClass(result.nc_chg_net)}">${formatSigned(result.nc_chg_net)} contracts</span><span style="color:var(--muted);margin-left:6px">(${result.ncPct}% change)</span></div>
+              <div class="f-line"><span class="f-label">NC Long Δ</span><span class="f-eq">=</span><span class="f-result ${getClass(result.nc_chg_long)}">${formatSigned(result.nc_chg_long)}</span></div>
+              <div class="f-line"><span class="f-label">NC Short Δ</span><span class="f-eq">=</span><span class="f-result ${getClass(-result.nc_chg_short)}">${formatSigned(result.nc_chg_short)}</span></div>
+              <div class="f-line"><span class="f-label">Commercial Net Δ</span><span class="f-eq">=</span><span class="f-result ${getClass(result.c_chg_net)}">${formatSigned(result.c_chg_net)} contracts</span></div>
+            </div>
+          </div>
+
+          ${renderCotIndexSection(result.cotIndex, result.currency, result.curr.nc_net)}
+
+          <div class="panel">
+            <div class="panel-title"><span class="step-badge">STEP 3</span> Signal Interpretation</div>
+            ${renderSignals(result.signals)}
+            <div class="score-row" style="margin-top:16px">
+              <span class="score-label">Bearish</span>
+              <div class="score-bar-wrap">
+                <div class="score-bar-fill ${vClass}" style="width:${dispPct}%"></div>
+              </div>
+              <span class="score-pct ${result.bias === 'bull' ? 'pos' : result.bias === 'bear' ? 'neg' : ''}">${result.bias.toUpperCase()} ${dispPct}%</span>
+              <span class="score-label">Bullish</span>
+            </div>
+            <div class="trend-chips">
+              ${result.signals.map((s) => `<span class="chip ${s.type === 'bull' ? 'active-bull' : s.type === 'bear' ? 'active-bear' : ''}">${s.type.toUpperCase()}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="step-badge">STEP 4</span> Analyst Verdict &amp; Trade Bias</div>
+            <div class="summary-box">
+              <p>
+                For <strong>${result.currency}</strong>, the COT data leans
+                <strong style="color:${result.bias === 'bull' ? 'var(--bull)' : result.bias === 'bear' ? 'var(--bear)' : 'var(--muted)'}">
+                  ${result.bias === 'bull' ? 'BULLISH' : result.bias === 'bear' ? 'BEARISH' : 'NEUTRAL'}
+                </strong>
+                heading into the upcoming trading week.
+                NC net positioning stands at <strong class="${getClass(result.curr.nc_net)}">${formatSigned(result.curr.nc_net)}</strong> contracts,
+                with a week-over-week shift of <strong class="${getClass(result.nc_chg_net)}">${formatSigned(result.nc_chg_net)}</strong>.
+                Commercial hedgers show a net change of <strong class="${getClass(result.c_chg_net)}">${formatSigned(result.c_chg_net)}</strong> contracts.
+                Composite signal score: <strong>${formatSigned(result.totalScore)}</strong> / ±${result.maxScore}
+                → <strong style="color:${result.bias === 'bull' ? 'var(--bull)' : result.bias === 'bear' ? 'var(--bear)' : 'var(--muted)'}">${dispPct}%</strong> ${result.bias} bias.
+              </p>
+              ${result.cotIndex.hasData ? `
+              <div class="divider"></div>
+              <p><strong>COT Index context:</strong> ${buildCotSummaryText(result.cotIndex, result.bias)}</p>` : ''}
+              <div class="divider"></div>
+              <p><strong>Trade Bias:</strong> ${tradeText}</p>
+            </div>
+          </div>
+
+        </div>`;
+    }
+
+    function renderPairBlock(baseResult, quoteResult, pairResult) {
+      const pClass = pairResult.bias === 'bull' ? 'bull' : pairResult.bias === 'bear' ? 'bear' : 'neutral';
+      const pIcon  = pairResult.bias === 'bull' ? '📈' : pairResult.bias === 'bear' ? '📉' : '➡️';
+
+      const bIdx = baseResult.cotIndex;
+      const qIdx = quoteResult.cotIndex;
+      let cotPairBlock = '';
+
+      if (bIdx.hasData || qIdx.hasData) {
+        const rows = [];
+        if (bIdx.hasData) {
+          rows.push(`<div class="pair-cot-row">
+            <span class="pair-cot-currency">${baseResult.currency}</span>
+            ${bIdx.cotIdx26 !== null ? `<span class="cot-zone-pill ${bIdx.zone26.signal}">26W: ${bIdx.cotIdx26}</span>` : ''}
+            ${bIdx.cotIdx52 !== null ? `<span class="cot-zone-pill ${bIdx.zone52.signal}">52W: ${bIdx.cotIdx52}</span>` : ''}
+            <span class="cot-zone-pill ${bIdx.convictionClass}">${bIdx.conviction}</span>
+          </div>`);
+        }
+        if (qIdx.hasData) {
+          rows.push(`<div class="pair-cot-row">
+            <span class="pair-cot-currency">${quoteResult.currency}</span>
+            ${qIdx.cotIdx26 !== null ? `<span class="cot-zone-pill ${qIdx.zone26.signal}">26W: ${qIdx.cotIdx26}</span>` : ''}
+            ${qIdx.cotIdx52 !== null ? `<span class="cot-zone-pill ${qIdx.zone52.signal}">52W: ${qIdx.cotIdx52}</span>` : ''}
+            <span class="cot-zone-pill ${qIdx.convictionClass}">${qIdx.conviction}</span>
+          </div>`);
+        }
+        cotPairBlock = `<div class="pair-cot-block">
+          <div class="pair-cot-title">COT Index · Pair View</div>
+          ${rows.join('')}
+        </div>`;
+      }
+
+      return `
+        <div class="pair-verdict ${pClass}">
+          <div class="pair-left">
+            <div class="pair-tag">PAIR VERDICT</div>
+            <div class="pair-title">${pairResult.title}</div>
+            <div class="pair-subtitle">${pairResult.reason}</div>
+            <div class="badge-row">
+              <span class="pair-chip ${baseResult.bias}">${baseResult.currency} ${baseResult.bias.toUpperCase()} · ${formatSigned(baseResult.totalScore)}</span>
+              <span class="pair-chip ${quoteResult.bias}">${quoteResult.currency} ${quoteResult.bias.toUpperCase()} · ${formatSigned(quoteResult.totalScore)}</span>
+              <span class="pair-chip ${pClass}">PAIR SCORE ${formatSigned(pairResult.pairScore)}</span>
+            </div>
+          </div>
+          <div style="font-size:44px;line-height:1;flex-shrink:0">${pIcon}</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span class="step-badge">PAIR</span> Cross-Currency Formula</div>
+          <div class="formula-block">
+            <div class="f-line"><span class="f-label">Pair Formula</span><span class="f-eq">=</span><span class="f-val">${baseResult.currency} score ${formatSigned(baseResult.totalScore)} − ${quoteResult.currency} score ${formatSigned(quoteResult.totalScore)}</span><span class="f-eq">=</span><span class="f-result ${getClass(pairResult.pairScore)}">${formatSigned(pairResult.pairScore)}</span></div>
+            <div class="f-line"><span class="f-label">Interpretation</span><span class="f-eq">=</span><span class="f-val">Base strength minus quote strength</span></div>
+            <div class="f-line"><span class="f-label">Pair Bias</span><span class="f-eq">=</span><span class="f-result ${pClass === 'bull' ? 'pos' : pClass === 'bear' ? 'neg' : ''}">${pairResult.bias.toUpperCase()}</span></div>
+          </div>
+          ${cotPairBlock}
+        </div>`;
+    }
+
+    /* ============================================================
+       Main — load from localStorage and render
+       ============================================================ */
+
+    function loadAndRender() {
+      const params    = new URLSearchParams(window.location.search);
+      const id        = params.get('id');
+      const container = document.getElementById('reportContent');
+
+      if (!id) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">No report loaded</div>
+            <p class="empty-desc">Open this page from the COT Analyzer by clicking "Save Report" after running an analysis.</p>
+          </div>`;
+        return;
+      }
+
+      let data;
+      try {
+        const raw = localStorage.getItem(`cot_report_${id}`);
+        if (!raw) throw new Error('not found');
+        data = JSON.parse(raw);
+      } catch (e) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div class="empty-title">Report not found</div>
+            <p class="empty-desc">This report may have expired or been cleared. Run a new analysis and try again.</p>
+          </div>`;
+        return;
+      }
+
+      const { baseResult, quoteResult, pairResult, timestamp } = data;
+      const pairCode = `${baseResult.currency}/${quoteResult.currency}`;
+      const dateStr  = new Date(timestamp).toLocaleString('en-US', {
+        month: 'long', day: 'numeric', year: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+      });
+
+      container.innerHTML = `
+        <div class="report-header">
+          <div>
+            <div class="report-eyebrow">COT Signal Engine · Analysis Report</div>
+            <div class="report-title">${pairCode} Analysis</div>
+          </div>
+          <div class="report-meta">
+            <div class="meta-line">Generated <strong>${dateStr}</strong></div>
+            <div class="meta-line">Report ID <strong>${id}</strong></div>
+            <div class="meta-line">For educational use only</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <span class="section-divider-label">${baseResult.currency} · Base Currency</span>
+          <div class="section-divider-line"></div>
+        </div>
+        ${renderCurrencyBlock(baseResult)}
+
+        <div class="section-divider">
+          <span class="section-divider-label">${quoteResult.currency} · Quote Currency</span>
+          <div class="section-divider-line"></div>
+        </div>
+        ${renderCurrencyBlock(quoteResult)}
+
+        <div class="section-divider">
+          <span class="section-divider-label">${pairCode} · Pair Sentiment</span>
+          <div class="section-divider-line"></div>
+        </div>
+        ${renderPairBlock(baseResult, quoteResult, pairResult)}
+
+        <div class="report-footer">
+          <span class="footer-label">COT Analyzer · Professional Edition</span>
+          <span class="footer-label">For educational use only · Not financial advice</span>
+        </div>`;
+
+      document.title = `COT Report · ${pairCode} · ${new Date(timestamp).toLocaleDateString()}`;
+    }
+
+    loadAndRender();
+  </script>
+</body>
+</html>
