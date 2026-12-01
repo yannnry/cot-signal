@@ -1,21 +1,15 @@
 {
  "schema": 1,
  "source": "cftc-api",
- "reportDate": "2026-11-17",
- "latestRawDate": "2026-11-17",
- "releasedUtc": "2026-11-20T20:30:10Z",
+ "reportDate": "2026-11-24",
+ "latestRawDate": "2026-11-24",
+ "releasedUtc": "2026-11-30T20:30:48Z",
  "releasedBasis": "source",
- "lastCheckUtc": "2026-11-28T04:13:49Z",
- "lastChangeUtc": "2026-11-28T04:04:29Z",
- "result": "no_change",
+ "lastCheckUtc": "2026-12-01T05:48:43Z",
+ "lastChangeUtc": "2026-12-01T05:48:43Z",
+ "result": "ok",
  "note": null,
  "error": null,
  "warnings": [],
- "crossCheck": {
-  "source": "tradingster",
-  "reportDate": "2026-11-17",
-  "match": true,
-  "summary": "all 8 currencies match",
-  "checkedUtc": "2026-11-28T04:04:29Z"
- }
+ "crossCheck": null
 }
