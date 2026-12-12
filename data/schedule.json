@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "cftc-release-schedule",
- "fetchedUtc": "2026-12-04T22:31:42Z",
+ "fetchedUtc": "2026-12-12T05:53:14Z",
  "releaseTime": {
   "hour": 15,
   "minute": 30,
