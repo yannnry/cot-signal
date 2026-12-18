@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "source": "cftc-api",
- "reportDate": "2026-12-14",
- "latestRawDate": "2026-12-14",
- "releasedUtc": "2026-12-16T20:30:11Z",
+ "reportDate": "2026-12-16",
+ "latestRawDate": "2026-12-16",
+ "releasedUtc": "2026-12-18T20:30:10Z",
  "releasedBasis": "source",
- "lastCheckUtc": "2026-12-16T21:05:18Z",
- "lastChangeUtc": "2026-12-16T21:05:18Z",
+ "lastCheckUtc": "2026-12-18T22:40:48Z",
+ "lastChangeUtc": "2026-12-18T22:40:48Z",
  "result": "ok",
  "note": null,
  "error": null,
  "warnings": [
-  "This report is 6 days after the previous one (normally 7)."
+  "This report is 8 days after the previous one (normally 7)."
  ],
  "crossCheck": null
 }
